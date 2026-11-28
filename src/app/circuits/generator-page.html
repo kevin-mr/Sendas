@@ -1,0 +1,60 @@
+<section class="workflow-page generator-page" aria-labelledby="generator-title">
+  <a class="back-link" routerLink="/"><svg lucideArrowLeft aria-hidden="true"></svg> Volver al inicio</a>
+  <header class="page-intro">
+    <span class="eyebrow"><svg lucideSparkles aria-hidden="true"></svg> Itinerario personalizado</span>
+    <h1 id="generator-title">Generar circuito con IA</h1>
+    <p>Indica las condiciones de tu salida para explorar el centro histórico de Tarija.</p>
+  </header>
+  @if (simulation) { <p class="notice notice--info" role="status">Modo de ensayo · Itinerario simulado</p> }
+  @if (error(); as failure) {
+    <div class="notice notice--error" role="alert">
+      @if (failure === 'infeasible') {
+        No encontramos un circuito para estas condiciones. Ajusta los datos o abre el circuito preparado.
+      } @else if (failure === 'timeout') {
+        La generación tardó demasiado. Puedes reintentar.
+      } @else {
+        No pudimos generar el circuito. Puedes reintentar.
+      }
+    </div>
+  }
+  <form class="surface generator-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <fieldset [disabled]="loading()">
+      <div>
+        <label for="availableMinutes">Tiempo disponible (minutos)</label>
+        <input id="availableMinutes" type="number" formControlName="availableMinutes" required min="1" max="1440" step="1"
+          [attr.aria-invalid]="form.controls.availableMinutes.touched && form.controls.availableMinutes.invalid" aria-describedby="time-hint">
+        <small id="time-hint">Ingresa entre 1 y 1440 minutos.</small>
+      </div>
+      <div>
+        <label for="weather">Clima previsto</label>
+        <select id="weather" formControlName="weather" required aria-describedby="weather-hint"
+          [attr.aria-invalid]="form.controls.weather.touched && form.controls.weather.invalid">
+          <option [ngValue]="null">Selecciona el clima</option>
+          @for (weather of weatherOptions; track weather.value) {
+            <option [ngValue]="weather.value">{{ weather.label }}</option>
+          }
+        </select>
+        <small id="weather-hint">Selecciona el clima que esperas durante la visita.</small>
+      </div>
+      <div>
+        <label for="partySize">Cantidad de personas</label>
+        <input id="partySize" type="number" formControlName="partySize" required min="1" max="100" step="1"
+          [attr.aria-invalid]="form.controls.partySize.touched && form.controls.partySize.invalid" aria-describedby="party-hint">
+        <small id="party-hint">Inclúyete en el total de 1 a 100 personas.</small>
+      </div>
+      <div>
+        <label for="budgetTotalBob">Presupuesto total del grupo (Bs)</label>
+        <input id="budgetTotalBob" type="number" formControlName="budgetTotalBob" required min="0" max="100000" step="0.01"
+          [attr.aria-invalid]="form.controls.budgetTotalBob.touched && form.controls.budgetTotalBob.invalid" aria-describedby="budget-hint">
+        <small id="budget-hint">De Bs 0 a Bs 100.000, con hasta dos decimales.</small>
+      </div>
+      <button class="button button--ai mission-action" type="submit">
+        <svg lucideSparkles aria-hidden="true"></svg> {{ error() ? 'Reintentar' : 'Generar circuito' }}
+      </button>
+    </fieldset>
+    @if (loading()) {
+      <p class="notice notice--info" role="status">Estamos preparando tu itinerario…</p>
+    }
+    <a class="button button--secondary mission-action" [routerLink]="prepared">Ver circuito preparado</a>
+  </form>
+</section>

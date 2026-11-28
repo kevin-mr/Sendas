@@ -1,0 +1,87 @@
+{
+  "id": "tarija-historico-cultural",
+  "source": "prepared",
+  "title": "Circuito histórico del centro de Tarija",
+  "city": "Tarija",
+  "theme": "historico-cultural",
+  "estimatedMinutes": 60,
+  "estimatedTotalBob": null,
+  "stops": [
+    {
+      "id": "casa-dorada",
+      "name": "Casa Dorada",
+      "location": "Calle Ingavi esquina General Trigo, Tarija",
+      "visitReason": "Mira desde la esquina cómo los balcones y los arcos componen dos caras de la misma fachada.",
+      "culturalFact": "La antigua residencia de la familia Navajas alberga hoy la Casa de la Cultura de Tarija.",
+      "accessNotes": "La misión se puede realizar desde la acera. La visita al interior está sujeta a horarios y tarifa.",
+      "mission": {
+        "id": "detalles-casa-dorada",
+        "instruction": "Encuentra dos detalles distintos en la fachada. Fíjate en la forma de un arco y en el dibujo de una baranda.",
+        "sticker": { "title": "Detalles de la Casa Dorada" }
+      }
+    },
+    {
+      "id": "plaza-luis-de-fuentes",
+      "name": "Plaza Luis de Fuentes y Vargas",
+      "location": "Plaza principal del centro de Tarija",
+      "visitReason": "Haz una pausa bajo los árboles y observa cómo las calles del centro desembocan en la plaza.",
+      "culturalFact": "La plaza lleva el nombre de Luis de Fuentes y Vargas, fundador de la ciudad.",
+      "accessNotes": "Espacio público al aire libre.",
+      "mission": {
+        "id": "observar-plaza",
+        "instruction": "Desde el centro de la plaza elige dos puntos de referencia que usarías para indicarle a alguien cómo regresar.",
+        "sticker": { "title": "Mirada de plaza" }
+      }
+    },
+    {
+      "id": "patio-del-cabildo",
+      "name": "Patio del Cabildo",
+      "location": "Calle Sucre, entre 15 de Abril y Virginio Lema, Tarija",
+      "visitReason": "Descubre un espacio vinculado a la vida pública y cultural de Tarija junto a la plaza principal.",
+      "culturalFact": "El patio fue un lugar de reunión vecinal y en la actualidad acoge actividades culturales y educativas.",
+      "accessNotes": "Si el patio está cerrado, observa su acceso desde la calle.",
+      "mission": {
+        "id": "reconocer-cabildo",
+        "instruction": "Localiza el acceso al patio e imagina qué actividad cultural tendría sentido realizar allí. Elige una y explica por qué.",
+        "sticker": { "title": "Patio del Cabildo" }
+      }
+    },
+    {
+      "id": "catedral",
+      "name": "Catedral de Tarija",
+      "location": "Calle Campero esquina La Madrid, Tarija",
+      "visitReason": "Observa la fachada desde la esquina y compara su composición con la de la Casa Dorada.",
+      "culturalFact": "La catedral se encuentra a una cuadra de la plaza principal, fuera del frente habitual de las catedrales en muchas plazas coloniales.",
+      "mission": {
+        "id": "observar-catedral",
+        "instruction": "Elige un elemento que destaque en la fachada y descríbelo con tres palabras.",
+        "sticker": { "title": "Mirada a la catedral" }
+      }
+    },
+    {
+      "id": "pasaje-baldiviezo",
+      "name": "Pasaje Baldiviezo",
+      "location": "Entre Campero y Juan Misael Saracho, Tarija",
+      "visitReason": "Recorre un pasaje peatonal del centro y observa los detalles que lo distinguen de las calles cercanas.",
+      "culturalFact": "En el pasado, el pasaje reunió a artesanos, expositores y vendedores de libros.",
+      "openingHours": "Pasaje público, con acceso sin horario fijo según Turismo de Tarija.",
+      "estimatedGroupCostBob": 0,
+      "mission": {
+        "id": "recorrer-pasaje",
+        "instruction": "Identifica un detalle del pasaje que incluirías en una postal de Tarija y explica qué te llamó la atención.",
+        "sticker": { "title": "Postal del pasaje" }
+      }
+    }
+  ],
+  "souvenir": { "title": "Centro histórico de Tarija" },
+  "sources": [
+    {
+      "title": "Dirección Municipal de Turismo y Cultura de Tarija",
+      "url": "https://tarijaturismo.com/que-hacer/dentro-de-la-ciudad/"
+    },
+    {
+      "title": "Plaza Luis de Fuentes y Vargas",
+      "url": "https://tarijaturismo.com/plaza-luis-de-fuentes-y-vargas/"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<section class="workflow-page circuit-page" [class.circuit-preview]="!session() && !!circuit()" [hidden]="detailOpen()" aria-labelledby="circuit-title">
+  <nav class="breadcrumb" aria-label="Ubicación">
+    <a class="back-link" routerLink="/"><svg lucideArrowLeft aria-hidden="true"></svg> Volver al inicio</a>
+    @if (circuit(); as item) {
+      <span class="breadcrumb-context">{{ item.city }}, Bolivia</span>
+    }
+  </nav>
+
+  @if (circuit(); as item) {
+    @if (stopUnavailable()) {
+      <p class="notice notice--warning" role="status">Esta parada ya no está disponible.</p>
+    }
+    <header class="circuit-heading">
+      <div class="page-intro">
+        <span class="eyebrow"><svg lucideMapPin aria-hidden="true"></svg> {{ item.city }} · Histórico-cultural</span>
+        <h1 id="circuit-title">{{ item.title }}</h1>
+        <p>Consulta las paradas del recorrido y la misión de cada lugar.</p>
+      </div>
+      @if (!session()) {
+        <div class="circuit-actions">
+          <button class="button button--primary" type="button" (click)="start(item)">
+            <svg lucideCompass aria-hidden="true"></svg> Iniciar circuito
+          </button>
+        </div>
+      }
+    </header>
+
+    @if (item.source === 'fixture') {
+      <p class="notice notice--info">Itinerario simulado</p>
+    }
+    @if (item.source === 'gemini' && item.estimatedTotalBob === null) {
+      <p class="notice notice--warning">No podemos confirmar el costo total.</p>
+    }
+
+    <div class="circuit-layout">
+      <dl class="circuit-metrics">
+        @if (item.estimatedMinutes !== null) {
+          <div class="metric">
+            <dt><span class="metric-icon" aria-hidden="true"><svg lucideClock></svg></span> Duración</dt>
+            <dd>{{ item.estimatedMinutes }} min estimados</dd>
+          </div>
+        }
+        <div class="metric">
+          <dt><span class="metric-icon" aria-hidden="true"><svg lucideLandmark></svg></span> Paradas</dt>
+          <dd>{{ item.stops.length }} en el recorrido</dd>
+        </div>
+        @if (item.estimatedTotalBob !== null) {
+          <div class="metric">
+            <dt><span class="metric-icon" aria-hidden="true"><svg lucideWallet></svg></span> Costo del grupo</dt>
+            <dd>Bs {{ item.estimatedTotalBob }} estimados</dd>
+          </div>
+        }
+      </dl>
+
+      @if (session()) {
+        <div id="circuit-progress" tabindex="-1">
+          <sendas-circuit-progress progressId="mission-progress" [completed]="completedCount()" [total]="item.stops.length" />
+          @if (sessionStore.finished()) {
+            <a class="button button--secondary mission-action" [routerLink]="['/circuitos', item.id, 'completado']">Ver resumen del circuito</a>
+          }
+        </div>
+      }
+
+      @if (item.source === 'prepared') {
+        <div class="circuit-feature">
+          <sendas-circuit-photo label="Casa Dorada · Tarija" />
+          <section class="surface circuit-overview">
+            <h2 class="section-heading"><svg lucideLandmark aria-hidden="true"></svg> Crónica del centro histórico</h2>
+            <p>El recorrido enlaza casonas, plazas y espacios de encuentro del centro de Tarija.</p>
+            <div class="overview-start">
+              <strong>Punto de partida</strong>
+              <span>{{ item.stops[0].name }}</span>
+              <span class="muted">{{ item.stops[0].location }}</span>
+            </div>
+          </section>
+        </div>
+      }
+
+      <section class="circuit-itinerary" aria-labelledby="itinerary-title">
+        <header class="itinerary-heading">
+          <h2 id="itinerary-title">Paradas del circuito</h2>
+          <span class="tag">Paso a paso</span>
+        </header>
+        <ol class="stop-list" role="list">
+          @for (stop of item.stops; track stop.id; let index = $index) {
+            <li class="surface">
+              <a class="stop-row" [id]="'stop-' + stop.id" [routerLink]="['paradas', stop.id]"
+                [attr.aria-labelledby]="'stop-name-' + stop.id">
+                <span class="stop-number" aria-hidden="true">{{ (index + 1).toString().padStart(2, '0') }}</span>
+                <div class="stop-row-content">
+                  <h3 class="stop-row-name" [id]="'stop-name-' + stop.id">{{ stop.name }}</h3>
+                  <p>{{ stop.location }}</p>
+                  @if (session(); as active) {
+                    <span class="stop-status"
+                      [class.stop-status--done]="active.completedMissionIds.includes(stop.mission.id)">
+                      {{ active.completedMissionIds.includes(stop.mission.id) ? 'Completada' : 'Pendiente' }}
+                    </span>
+                  }
+                </div>
+                <span class="stop-row-action" aria-hidden="true">Ver detalle y misión
+                  <svg class="row-arrow" lucideChevronRight></svg>
+                </span>
+              </a>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+  } @else {
+    <h1 id="circuit-title">Circuito</h1>
+    @if (prepared() && catalog.preparedStatus() === 'error') {
+      <div class="notice notice--error" role="alert">
+        <p>No pudimos cargar el circuito preparado.</p>
+        <button class="button button--secondary" type="button" (click)="catalog.loadPrepared()">Reintentar</button>
+      </div>
+    } @else {
+      <div class="surface" role="status">
+        <div class="skeleton" aria-hidden="true"></div>
+        <p>Cargando paradas…</p>
+      </div>
+    }
+  }
+</section>
+<router-outlet (activate)="openStop()" (deactivate)="closeStop($event)" />

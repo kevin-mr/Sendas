@@ -1,0 +1,80 @@
+<article class="workflow-page stop-page" aria-labelledby="stop-title">
+  <nav class="breadcrumb" aria-label="Ubicación">
+    <a class="back-link" [routerLink]="['/circuitos', circuitId()]">
+      <svg lucideArrowLeft aria-hidden="true"></svg> Volver al circuito
+    </a>
+    @if (circuit(); as currentCircuit) {
+      <span class="breadcrumb-context">{{ currentCircuit.title }}</span>
+    }
+  </nav>
+  @if (stop(); as item) {
+    <header class="page-intro">
+      <span class="tag"><svg lucideFlag aria-hidden="true"></svg> Parada {{ stopNumber() }} de {{ stops().length }}</span>
+      <h1 id="stop-title" tabindex="-1">{{ item.name }}</h1>
+      <p class="location"><svg lucideMapPin aria-hidden="true"></svg> {{ item.location }}</p>
+    </header>
+    <div class="stop-content">
+      <div class="stop-information">
+        @if (showPhoto()) {
+          <sendas-circuit-photo label="Casa Dorada · Casa de la Cultura" />
+        }
+        <section class="surface stop-narrative">
+          <h2 class="section-heading"><svg lucideCompass aria-hidden="true"></svg> Motivo de visita</h2>
+          <p>{{ item.visitReason }}</p>
+        </section>
+        <section class="surface stop-narrative">
+          <h2 class="section-heading"><svg lucideBookOpen aria-hidden="true"></svg> Dato histórico-cultural</h2>
+          <p>{{ item.culturalFact }}</p>
+        </section>
+
+        @if (item.openingHours || item.estimatedGroupCostBob !== undefined || item.accessNotes) {
+          <section class="surface">
+            <h2 class="section-heading"><svg lucideInfo aria-hidden="true"></svg> Datos prácticos</h2>
+            <dl class="practical-details">
+              @if (item.openingHours) {
+                <div><dt><svg lucideClock aria-hidden="true"></svg> Horario</dt><dd>{{ item.openingHours }}</dd></div>
+              }
+              @if (item.estimatedGroupCostBob !== undefined) {
+                <div>
+                  <dt><svg lucideWallet aria-hidden="true"></svg> Costo estimado para el grupo</dt>
+                  <dd>Bs {{ item.estimatedGroupCostBob }}</dd>
+                </div>
+              }
+              @if (item.accessNotes) {
+                <div><dt><svg lucideMapPin aria-hidden="true"></svg> Acceso</dt><dd>{{ item.accessNotes }}</dd></div>
+              }
+            </dl>
+          </section>
+        }
+      </div>
+      <aside class="stop-sidebar" aria-label="Misión y recorrido">
+        <section class="surface mission-card" aria-labelledby="mission-title">
+          <h2 id="mission-title" class="section-heading"><svg lucideFlag aria-hidden="true"></svg> Misión</h2>
+          <p>{{ item.mission.instruction }}</p>
+          @if (session(); as active) {
+            @if (active.completedMissionIds.includes(item.mission.id)) {
+              <sendas-mission-confirmation [title]="item.mission.sticker.title" />
+            } @else {
+              <button class="button button--primary mission-action" type="button" (click)="completeMission()">
+                Marcar como completada
+              </button>
+            }
+          }
+        </section>
+        @if (session(); as active) {
+          <sendas-circuit-progress progressId="stop-mission-progress"
+            [completed]="active.completedMissionIds.length" [total]="stops().length" />
+        }
+      </aside>
+    </div>
+  } @else if (catalog.preparedStatus() === 'error') {
+    <h1 id="stop-title">Detalle de parada</h1>
+    <div class="notice notice--error" role="alert">
+      <p>No pudimos cargar la parada.</p>
+      <button class="button button--secondary" type="button" (click)="catalog.loadPrepared()">Reintentar</button>
+    </div>
+  } @else {
+    <h1 id="stop-title">Detalle de parada</h1>
+    <p role="status">Cargando parada…</p>
+  }
+</article>

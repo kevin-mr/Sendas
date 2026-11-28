@@ -1,0 +1,38 @@
+@if (session(); as active) {
+  <section class="workflow-page" aria-labelledby="completed-title">
+    <header class="completed-heading">
+      <div class="page-intro">
+        <h1 id="completed-title" tabindex="-1">Circuito completado</h1>
+        <p>{{ active.circuit.title }}</p>
+      </div>
+      <sendas-circuit-progress progressId="final-progress"
+        [completed]="active.completedMissionIds.length" [total]="active.circuit.stops.length" />
+    </header>
+    @for (stop of active.circuit.stops; track stop.id) {
+      @if (stop.mission.id === active.completedMissionIds.at(-1)) {
+        <sendas-mission-confirmation [title]="stop.mission.sticker.title" />
+      }
+    }
+    <div class="completed-layout">
+      <section class="surface souvenir-card" aria-labelledby="souvenir-title">
+        <div class="souvenir-medal" aria-hidden="true"><svg lucideLandmark></svg></div>
+        <h2 id="souvenir-title">Souvenir digital</h2>
+        <p><strong>{{ active.circuit.souvenir.title }}</strong></p>
+        @if (active.circuit.souvenir.description; as description) {
+          <p>{{ description }}</p>
+        }
+      </section>
+      <section class="surface completed-stops" aria-labelledby="sticker-list-title">
+        <h2 id="sticker-list-title">Resumen de stickers</h2>
+        <ul>
+          @for (stop of active.circuit.stops; track stop.id) {
+            <li><svg lucideCheck aria-hidden="true"></svg>
+              <div><strong>{{ stop.name }}</strong><br><span>{{ stop.mission.sticker.title }}</span></div>
+            </li>
+          }
+        </ul>
+        <a class="button button--primary mission-action" routerLink="/">Volver al inicio</a>
+      </section>
+    </div>
+  </section>
+}

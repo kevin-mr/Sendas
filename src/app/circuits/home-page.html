@@ -1,0 +1,59 @@
+<section class="workflow-page home-page" aria-labelledby="home-title">
+  <header class="page-intro">
+    <span class="eyebrow"><svg lucideMapPin aria-hidden="true"></svg> Tarija, Bolivia</span>
+    <h1 id="home-title">Explora Tarija <span class="desktop-title-suffix">a tu ritmo</span></h1>
+    <p>Descubre el patrimonio histórico y cultural de la ciudad con una misión en cada parada.</p>
+  </header>
+
+  @if (notice) {
+    <p class="notice notice--warning" role="status">Este itinerario ya no está disponible.</p>
+  }
+
+  <div class="home-options">
+    <section class="surface ai-card" aria-labelledby="ai-card-title">
+      <header class="ai-card-header">
+        <span class="ai-illustration" aria-hidden="true"><svg lucideBot></svg></span>
+      </header>
+      <h2 id="ai-card-title">Itinerario personalizado con IA</h2>
+      <p>Una ruta según tu tiempo, clima, grupo y presupuesto.</p>
+      <ul class="ai-planning-options" aria-label="Datos que podrás ajustar">
+        <li><svg lucideCheck aria-hidden="true"></svg> Tiempo disponible y clima previsto</li>
+        <li><svg lucideCheck aria-hidden="true"></svg> Cantidad de personas</li>
+        <li><svg lucideCheck aria-hidden="true"></svg> Presupuesto total del grupo en Bs</li>
+      </ul>
+      <a class="button button--ai mission-action" routerLink="/generar-circuito">Generar con IA</a>
+    </section>
+
+    <section class="featured-circuit" aria-labelledby="featured-title">
+      <h2 id="featured-title">Ruta destacada</h2>
+      @if (catalog.prepared(); as circuit) {
+        <article class="surface circuit-card" aria-labelledby="prepared-title">
+          <sendas-circuit-photo label="Centro histórico · Tarija" />
+          <div class="circuit-card-content">
+            <h3 id="prepared-title">{{ circuit.title }}</h3>
+            <p>Recorre calles y edificios del centro de Tarija y descubre el detalle que distingue a cada parada.</p>
+            <p class="metadata">
+              <span><svg lucideLandmark aria-hidden="true"></svg> {{ circuit.stops.length }} paradas</span>
+              @if (circuit.estimatedMinutes !== null) {
+                <span><svg lucideClock aria-hidden="true"></svg> {{ circuit.estimatedMinutes }} min estimados</span>
+              }
+            </p>
+            <a class="button button--primary" [routerLink]="['/circuitos', circuit.id]">
+              Ver circuito <svg lucideArrowRight aria-hidden="true"></svg>
+            </a>
+          </div>
+        </article>
+      } @else if (catalog.preparedStatus() === 'error') {
+        <div class="notice notice--error" role="alert">
+          <p>No pudimos cargar el circuito preparado.</p>
+          <button class="button button--secondary" type="button" (click)="catalog.loadPrepared()">Reintentar</button>
+        </div>
+      } @else {
+        <div class="surface" role="status">
+          <div class="skeleton" aria-hidden="true"></div>
+          <p>Cargando el circuito preparado…</p>
+        </div>
+      }
+    </section>
+  </div>
+</section>

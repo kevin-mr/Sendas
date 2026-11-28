@@ -2,6 +2,8 @@ node_modules/
 dist/
 functions/lib/
 .angular/
+test-results/
+playwright-report/
 .firebase/
 .firebase-emulators/
 firebase-debug*.log
