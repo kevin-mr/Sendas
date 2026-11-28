@@ -1,0 +1,36 @@
+{
+  "id": "contract-example",
+  "source": "fixture",
+  "title": "Ejemplo sintético de contrato",
+  "city": "Tarija",
+  "theme": "historico-cultural",
+  "estimatedMinutes": null,
+  "estimatedTotalBob": null,
+  "stops": [
+    {
+      "id": "example-stop-1",
+      "name": "Parada de ejemplo 1",
+      "location": "Ubicación de demostración",
+      "visitReason": "Ejemplo de motivo de visita.",
+      "culturalFact": "Ejemplo de dato histórico-cultural.",
+      "mission": {
+        "id": "example-mission-1",
+        "instruction": "Ejemplo de instrucción.",
+        "sticker": { "title": "Sticker de ejemplo 1" }
+      }
+    },
+    {
+      "id": "example-stop-2",
+      "name": "Parada de ejemplo 2",
+      "location": "Ubicación de demostración",
+      "visitReason": "Ejemplo de motivo de visita.",
+      "culturalFact": "Ejemplo de dato histórico-cultural.",
+      "mission": {
+        "id": "example-mission-2",
+        "instruction": "Ejemplo de instrucción.",
+        "sticker": { "title": "Sticker de ejemplo 2" }
+      }
+    }
+  ],
+  "souvenir": { "title": "Souvenir de ejemplo" }
+}

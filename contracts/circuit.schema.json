@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sendas Circuit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "source", "title", "city", "theme", "stops",
+    "estimatedMinutes", "estimatedTotalBob", "souvenir"
+  ],
+  "properties": {
+    "id": { "$ref": "#/definitions/id" },
+    "source": { "enum": ["prepared", "gemini", "fixture"] },
+    "title": { "$ref": "#/definitions/label" },
+    "city": { "const": "Tarija" },
+    "theme": { "const": "historico-cultural" },
+    "stops": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/definitions/stop" }
+    },
+    "estimatedMinutes": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "estimatedTotalBob": {
+      "anyOf": [{ "$ref": "#/definitions/cost" }, { "type": "null" }]
+    },
+    "souvenir": { "$ref": "#/definitions/reward" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/sourceReference" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "source": { "const": "prepared" } } },
+      "then": { "properties": { "stops": { "type": "array", "minItems": 5 } } }
+    },
+    {
+      "if": { "properties": { "source": { "const": "gemini" } } },
+      "then": { "properties": { "estimatedMinutes": { "type": "number" } } }
+    }
+  ],
+  "definitions": {
+    "id": { "type": "string", "maxLength": 128, "pattern": "\\S" },
+    "label": { "type": "string", "maxLength": 160, "pattern": "\\S" },
+    "text": { "type": "string", "maxLength": 1000, "pattern": "\\S" },
+    "cost": { "type": "number", "minimum": 0 },
+    "reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": { "$ref": "#/definitions/label" },
+        "description": { "$ref": "#/definitions/text" }
+      }
+    },
+    "mission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "instruction", "sticker"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "instruction": { "$ref": "#/definitions/text" },
+        "sticker": { "$ref": "#/definitions/reward" }
+      }
+    },
+    "stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "location", "visitReason", "culturalFact", "mission"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/label" },
+        "location": { "$ref": "#/definitions/text" },
+        "visitReason": { "$ref": "#/definitions/text" },
+        "culturalFact": { "$ref": "#/definitions/text" },
+        "openingHours": { "$ref": "#/definitions/text" },
+        "accessNotes": { "$ref": "#/definitions/text" },
+        "estimatedGroupCostBob": { "$ref": "#/definitions/cost" },
+        "mission": { "$ref": "#/definitions/mission" }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url"],
+      "properties": {
+        "title": { "$ref": "#/definitions/label" },
+        "url": { "type": "string", "maxLength": 2048, "pattern": "^https://[^\\s]+$" }
+      }
+    }
+  }
+}

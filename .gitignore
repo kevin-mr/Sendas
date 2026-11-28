@@ -1,0 +1,13 @@
+node_modules/
+dist/
+functions/lib/
+.angular/
+.firebase/
+.firebase-emulators/
+firebase-debug*.log
+ui-debug.log
+.env*
+!.env.example
+.secret.local
+*.local.json
+.DS_Store
