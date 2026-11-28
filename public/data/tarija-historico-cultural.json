@@ -17,7 +17,9 @@
       "mission": {
         "id": "detalles-casa-dorada",
         "instruction": "Encuentra dos detalles distintos en la fachada. Fíjate en la forma de un arco y en el dibujo de una baranda.",
-        "sticker": { "title": "Detalles de la Casa Dorada" }
+        "sticker": {
+          "title": "Detalles de la Casa Dorada"
+        }
       }
     },
     {
@@ -30,8 +32,12 @@
       "mission": {
         "id": "observar-plaza",
         "instruction": "Desde el centro de la plaza elige dos puntos de referencia que usarías para indicarle a alguien cómo regresar.",
-        "sticker": { "title": "Mirada de plaza" }
-      }
+        "sticker": {
+          "title": "Mirada de plaza"
+        }
+      },
+      "travelMinutesFromPrevious": 4,
+      "transportFromPrevious": "A pie"
     },
     {
       "id": "patio-del-cabildo",
@@ -43,8 +49,12 @@
       "mission": {
         "id": "reconocer-cabildo",
         "instruction": "Localiza el acceso al patio e imagina qué actividad cultural tendría sentido realizar allí. Elige una y explica por qué.",
-        "sticker": { "title": "Patio del Cabildo" }
-      }
+        "sticker": {
+          "title": "Patio del Cabildo"
+        }
+      },
+      "travelMinutesFromPrevious": 2,
+      "transportFromPrevious": "A pie"
     },
     {
       "id": "catedral",
@@ -55,8 +65,12 @@
       "mission": {
         "id": "observar-catedral",
         "instruction": "Elige un elemento que destaque en la fachada y descríbelo con tres palabras.",
-        "sticker": { "title": "Mirada a la catedral" }
-      }
+        "sticker": {
+          "title": "Mirada a la catedral"
+        }
+      },
+      "travelMinutesFromPrevious": 4,
+      "transportFromPrevious": "A pie"
     },
     {
       "id": "pasaje-baldiviezo",
@@ -69,11 +83,17 @@
       "mission": {
         "id": "recorrer-pasaje",
         "instruction": "Identifica un detalle del pasaje que incluirías en una postal de Tarija y explica qué te llamó la atención.",
-        "sticker": { "title": "Postal del pasaje" }
-      }
+        "sticker": {
+          "title": "Postal del pasaje"
+        }
+      },
+      "travelMinutesFromPrevious": 3,
+      "transportFromPrevious": "A pie"
     }
   ],
-  "souvenir": { "title": "Centro histórico de Tarija" },
+  "souvenir": {
+    "title": "Centro histórico de Tarija"
+  },
   "sources": [
     {
       "title": "Dirección Municipal de Turismo y Cultura de Tarija",

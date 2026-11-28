@@ -75,6 +75,7 @@
         "category": { "enum": ["Histórica", "Cultural", "Actividad", "Café", "Restaurante", "Naturaleza"] },
         "visitMinutes": { "type": "integer", "minimum": 1, "maximum": 1440 },
         "travelMinutesFromPrevious": { "type": "integer", "minimum": 0, "maximum": 1440 },
+        "transportFromPrevious": { "enum": ["A pie", "Bicicleta", "Transporte público", "Taxi", "Auto"] },
         "openingHours": { "$ref": "#/definitions/text" },
         "accessNotes": { "$ref": "#/definitions/text" },
         "estimatedGroupCostBob": { "$ref": "#/definitions/cost" },

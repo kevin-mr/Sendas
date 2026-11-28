@@ -15,6 +15,7 @@ test('abre el preparado, consulta las cinco paradas e inicia con avance cero', a
   const itinerary = page.getByRole('region', { name: 'Paradas del circuito' });
   const rows = itinerary.getByRole('listitem');
   await expect(rows).toHaveCount(5);
+  await expect(itinerary.getByText(/A pie ·/)).toHaveCount(4);
   await expect(itinerary.getByRole('heading', { level: 3 })).toHaveText(prepared.stops.map((stop) => stop.name));
   await expect(page.getByRole('progressbar')).toHaveCount(0);
 

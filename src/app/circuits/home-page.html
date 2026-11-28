@@ -37,6 +37,9 @@
               @if (circuit.estimatedMinutes !== null) {
                 <span><svg lucideClock aria-hidden="true"></svg> {{ circuit.estimatedMinutes }} min estimados</span>
               }
+              @if (preparedWalkingMinutes(); as walkingMinutes) {
+                <span>{{ walkingMinutes }} min a pie entre paradas</span>
+              }
             </p>
             <a class="button button--primary" [routerLink]="['/circuitos', circuit.id]">
               Ver circuito <svg lucideArrowRight aria-hidden="true"></svg>

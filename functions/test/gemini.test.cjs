@@ -13,12 +13,13 @@ test('valida cuatro campos y admite presupuesto cero', () => {
 
 test('normaliza costos parciales y rechaza superar presupuesto o tiempo', () => {
   const raw = { ...example, status: 'ok', estimatedTotalBob: 30, stops: example.stops.map((stop, index) => ({
-    ...stop, category: index ? 'Café' : 'Naturaleza', visitMinutes: 20, travelMinutesFromPrevious: index ? 10 : 0,
+    ...stop, category: index ? 'Café' : 'Naturaleza', visitMinutes: 20, travelMinutesFromPrevious: index ? 10 : 0, transportFromPrevious: index ? 'A pie' : undefined,
   })) };
   const result = normalizeResult(JSON.stringify(raw), input).circuit;
   assert.equal(result.estimatedTotalBob, null);
   assert.equal(result.source, 'gemini');
   assert.equal(result.estimatedMinutes, 50);
+  assert.equal(result.stops[1].transportFromPrevious, 'A pie');
   assert.equal(new Set(result.stops.map((stop) => stop.mission.id)).size, 2);
   for (const candidate of [
     { ...raw, stops: [raw.stops[0], { ...raw.stops[1], travelMinutesFromPrevious: 25 }] },
@@ -30,5 +31,12 @@ test('normaliza costos parciales y rechaza superar presupuesto o tiempo', () => 
 
 test('rechaza un circuito generado sin tiempos de traslado', () => {
   const stops = example.stops.map((stop) => ({ ...stop, category: 'Actividad', visitMinutes: 10 }));
+  assert.throws(() => normalizeResult(JSON.stringify({ ...example, status: 'ok', stops }), input), /traslado/);
+});
+
+test('exige un medio sugerido en cada tramo entre paradas', () => {
+  const stops = example.stops.map((stop, index) => ({
+    ...stop, category: 'Actividad', visitMinutes: 10, travelMinutesFromPrevious: index ? 5 : 0,
+  }));
   assert.throws(() => normalizeResult(JSON.stringify({ ...example, status: 'ok', stops }), input), /traslado/);
 });

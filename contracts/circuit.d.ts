@@ -29,6 +29,7 @@ export interface Stop {
   category?: 'Histórica' | 'Cultural' | 'Actividad' | 'Café' | 'Restaurante' | 'Naturaleza';
   visitMinutes?: number;
   travelMinutesFromPrevious?: number;
+  transportFromPrevious?: 'A pie' | 'Bicicleta' | 'Transporte público' | 'Taxi' | 'Auto';
   openingHours?: string;
   accessNotes?: string;
   estimatedGroupCostBob?: number;

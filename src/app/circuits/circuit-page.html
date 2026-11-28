@@ -93,17 +93,22 @@
         </header>
         <ol class="stop-list" role="list">
           @for (stop of item.stops; track stop.id; let index = $index) {
-            <li class="surface">
-              <a class="stop-row" [id]="'stop-' + stop.id" [routerLink]="['paradas', stop.id]"
+            <li>
+              @if (index > 0 && stop.travelMinutesFromPrevious; as minutes) {
+                <p class="stop-transfer">
+                  <svg lucideClock aria-hidden="true"></svg>
+                  <span>Desde la parada anterior · {{ stop.transportFromPrevious ?? 'Medio sin especificar' }} ·
+                    {{ minutes }} min estimados</span>
+                </p>
+              }
+              <a class="surface stop-row" [id]="'stop-' + stop.id" [routerLink]="['paradas', stop.id]"
                 [attr.aria-labelledby]="'stop-name-' + stop.id">
                 <span class="stop-number" aria-hidden="true">{{ (index + 1).toString().padStart(2, '0') }}</span>
                 <div class="stop-row-content">
                   <h3 class="stop-row-name" [id]="'stop-name-' + stop.id">{{ stop.name }}</h3>
                   <p>{{ stop.location }}</p>
                   @if (stop.category) {
-                    <p>{{ stop.category }} · {{ stop.visitMinutes }} min en la parada
-                      @if (stop.travelMinutesFromPrevious) { · {{ stop.travelMinutesFromPrevious }} min desde la parada anterior }
-                    </p>
+                    <p>{{ stop.category }} · {{ stop.visitMinutes }} min en la parada</p>
                   }
                   @if (session(); as active) {
                     <span class="stop-status"
