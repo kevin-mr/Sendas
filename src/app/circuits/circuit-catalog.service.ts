@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { DOCUMENT } from '@angular/common';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import Ajv from 'ajv';
 import type { Circuit } from '../../../contracts/circuit';
@@ -6,6 +7,7 @@ import circuitSchema from '../../../contracts/circuit.schema.json';
 import { CircuitSessionService } from './circuit-session.service';
 
 export const preparedCircuitId = 'tarija-historico-cultural';
+const savedCircuitsKey = 'sendas.saved-circuits';
 
 type PreparedCircuitState =
   | { status: 'idle' | 'loading' | 'error' }
@@ -28,7 +30,10 @@ export class CircuitCatalogService {
   private readonly sessionStore = inject(CircuitSessionService);
   private readonly preparedState = signal<PreparedCircuitState>({ status: 'idle' });
   private readonly generated = signal<Circuit | null>(null);
+  private readonly document = inject(DOCUMENT);
+  private readonly saved = signal<Circuit[]>(this.readSaved());
 
+  readonly savedCircuits = this.saved.asReadonly();
   readonly preparedStatus = computed(() => this.preparedState().status);
   readonly prepared = computed(() => {
     const state = this.preparedState();
@@ -44,7 +49,31 @@ export class CircuitCatalogService {
       return this.prepared();
     }
     const result = this.generated();
-    return result?.id === id ? result : null;
+    return result?.id === id ? result : this.saved().find((circuit) => circuit.id === id) ?? null;
+  }
+
+  saveGeneratedCircuit(circuit: Circuit): void {
+    if (circuit.source === 'prepared' || this.saved().some(({ id }) => id === circuit.id)) return;
+    const saved = [circuit, ...this.saved()];
+    this.saved.set(saved);
+    try {
+      this.document.defaultView?.sessionStorage.setItem(savedCircuitsKey, JSON.stringify(saved));
+    } catch {
+      // The current app session can still use the in-memory list.
+    }
+  }
+
+  private readSaved(): Circuit[] {
+    try {
+      const stored = this.document.defaultView?.sessionStorage.getItem(savedCircuitsKey);
+      const value: unknown = stored ? JSON.parse(stored) : [];
+      return Array.isArray(value)
+        ? value.filter((item): item is Circuit => isValidCircuit(item) &&
+          item.source !== 'prepared' && item.id !== preparedCircuitId)
+        : [];
+    } catch {
+      return [];
+    }
   }
 
   setGeneratedCircuit(value: unknown): value is Circuit {

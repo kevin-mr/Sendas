@@ -119,3 +119,5 @@ El contrato conserva los códigos de `HttpsError` y un mensaje público en espa�
 | Firebase Authentication | Identidad anónima gestionada por Firebase y sesión técnica del SDK. | Separada del progreso. La identidad se establece al usar la función de generación. |
 
 El MVP prescinde de colecciones en Firestore, tablas, historial y sincronización entre dispositivos. Secret Manager administra la clave de Gemini como configuración del servicio.
+
+Los circuitos que se guardan explícitamente se conservan en `sessionStorage` durante la sesión de la pestaña. La lista contiene itinerarios completos, sin el progreso de las misiones. Si el almacenamiento está indisponible, la lista se conserva en memoria hasta recargar.

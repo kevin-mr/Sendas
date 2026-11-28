@@ -23,6 +23,8 @@ Residentes de la ciudad de Tarija que quieren encontrar una actividad recreativa
 
 El mínimo de cinco paradas aplica al circuito inicial. Los circuitos generados tienen varias paradas y su cantidad se ajusta a las condiciones ingresadas. Para el MVP, la persona indica el clima previsto e ingresa el presupuesto total del grupo en bolivianos. La marcación manual es la regla de finalización.
 
+Los circuitos generados pueden guardarse y volver a abrirse desde Inicio durante la sesión de la pestaña.
+
 ## 4. Funcionalidades opcionales
 
 - Mostrar enlaces a las fuentes web utilizadas en el itinerario.
@@ -33,7 +35,7 @@ Estas funciones se incorporan únicamente después de verificar ambos recorridos
 
 ## 5. Funcionalidades fuera de alcance
 
-- Cuentas, historial de recorridos, guardado, edición manual y publicación de circuitos.
+- Cuentas, historial de recorridos, guardado entre sesiones, edición manual y publicación de circuitos.
 - Panel de administración, afiliación de negocios y validación editorial de contenidos.
 - Mapas con navegación, geolocalización y verificación de visitas mediante GPS, QR o fotos.
 - Personalización por medio de transporte. Consulta automática del clima y de horarios en tiempo real.

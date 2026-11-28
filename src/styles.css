@@ -154,6 +154,31 @@ h1[tabindex="-1"]:focus-visible { outline: none; }
 .notice p { margin: 0 0 var(--space-md); }
 
 .workflow-page { padding-block: var(--space-xl) var(--space-3xl); }
+.saved-circuits { margin-block-start: var(--space-xl); }
+.saved-circuit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.saved-circuit-card { height: 100%; grid-template-rows: auto 1fr; }
+.saved-circuit-cover {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 7rem;
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--success-surface), var(--info-surface));
+  color: var(--success);
+}
+.saved-circuit-cover > svg { width: 2.75rem; height: 2.75rem; flex: none; }
+.saved-circuit-card .circuit-card-content { display: flex; flex-direction: column; height: 100%; }
+.saved-circuit-card .button { margin-block-start: auto; }
+.save-circuit { margin-block-end: var(--space-lg); }
 .workflow-page > .notice { margin-block: 0 var(--space-lg); }
 .page-intro { margin-block-end: var(--space-xl); }
 .page-intro h1 { margin-block: var(--space-sm); }

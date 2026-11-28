@@ -16,6 +16,15 @@ test('valida los campos, acepta Bs 0 y distingue la simulación hasta el souveni
   await fill(page, '0');
   await page.getByRole('button', { name: 'Generar circuito' }).click();
   await expect(page.getByText('Itinerario simulado', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Guardar circuito' }).click();
+  await expect(page.getByText('Circuito guardado en esta sesión.')).toBeVisible();
+  await page.getByRole('link', { name: 'Volver al inicio' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.reload();
+  const saved = page.getByRole('region', { name: 'Circuitos guardados' });
+  await expect(saved.getByRole('article')).toContainText('2 paradas');
+  await saved.getByRole('link', { name: /Ver circuito:/ }).click();
+  await expect(page.getByText('Circuito guardado en esta sesión.')).toBeVisible();
   await page.getByRole('button', { name: 'Iniciar circuito' }).click();
   for (let index = 1; index <= 2; index++) {
     await page.getByRole('link', { name: `Parada de ejemplo ${index}` }).click();

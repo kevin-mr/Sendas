@@ -25,6 +25,16 @@
       }
     </header>
 
+    @if (item.source !== 'prepared') {
+      @if (isSaved()) {
+        <p class="notice notice--info" role="status">Circuito guardado en esta sesión.</p>
+      } @else {
+        <button class="button button--secondary save-circuit" type="button" (click)="catalog.saveGeneratedCircuit(item)">
+          Guardar circuito
+        </button>
+      }
+    }
+
     @if (item.source === 'fixture') {
       <p class="notice notice--info">Itinerario simulado</p>
     }

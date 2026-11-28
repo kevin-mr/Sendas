@@ -56,4 +56,34 @@
       }
     </section>
   </div>
+  @if (catalog.savedCircuits().length) {
+    <section class="saved-circuits" aria-labelledby="saved-circuits-title">
+      <h2 id="saved-circuits-title">Circuitos guardados</h2>
+      <ul class="saved-circuit-grid" role="list">
+        @for (circuit of catalog.savedCircuits(); track circuit.id) {
+          <li>
+            <article class="surface circuit-card saved-circuit-card">
+              <div class="saved-circuit-cover">
+                <svg lucideLandmark aria-hidden="true"></svg>
+                <span class="tag">{{ circuit.source === 'fixture' ? 'Itinerario simulado' : circuit.city }}</span>
+              </div>
+              <div class="circuit-card-content">
+                <h3>{{ circuit.title }}</h3>
+                <p class="metadata">
+                  <span><svg lucideMapPin aria-hidden="true"></svg> {{ circuit.stops.length }} paradas</span>
+                  @if (circuit.estimatedMinutes !== null) {
+                    <span><svg lucideClock aria-hidden="true"></svg> {{ circuit.estimatedMinutes }} min estimados</span>
+                  }
+                </p>
+                <a class="button button--primary" [routerLink]="['/circuitos', circuit.id]"
+                  [attr.aria-label]="'Ver circuito: ' + circuit.title">
+                  Ver circuito <svg lucideArrowRight aria-hidden="true"></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+    </section>
+  }
 </section>

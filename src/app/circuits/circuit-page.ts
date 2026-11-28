@@ -31,6 +31,7 @@ export class CircuitPage {
   private readonly params = toSignal(this.route.paramMap, { requireSync: true });
   protected readonly circuitId = computed(() => this.params().get('circuitId') ?? '');
   protected readonly circuit = computed(() => this.catalog.find(this.circuitId()));
+  protected readonly isSaved = computed(() => this.catalog.savedCircuits().some(({ id }) => id === this.circuitId()));
   protected readonly session = computed(() => {
     const active = this.sessionStore.session();
     return active?.circuit.id === this.circuitId() ? active : null;
