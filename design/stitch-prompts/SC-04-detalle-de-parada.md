@@ -1,0 +1,9 @@
+# Prompt de Stitch · SC-04 Detalle de parada
+
+Diseña únicamente **Detalle de parada** para Sendas, app web en español para residentes de Tarija. Aplica [DESIGN.md](../DESIGN.md) y [STITCH_MASTER_PROMPT.md](../STITCH_MASTER_PROMPT.md). Usa fondo `#F8FAFC`, superficies blancas, texto `#0F172A`, títulos Poppins, cuerpo DM Sans e iconos Lucide. Mantén la lectura en una columna de hasta 640 px y crea el frame móvil a 390 px con margen de 16 px.
+
+- Usa una barra superior con «Volver». Muestra una foto de la parada real en 4:3 cuando esté disponible. Organiza el contenido con el nombre de la parada, ubicación en texto con pin, motivo de visita y dato histórico o cultural. Horarios, costo y acceso solo aparecen si hay datos. Si falla la foto, conserva contenido textual con ilustración temática opcional.
+- Añade un solo bloque de misión. En vista previa, muestra la instrucción como lectura. En recorrido activo, incluye «Marcar como completada» en jade `#00B894`, texto pizarra y borde `#047857`. En variante completada, muestra check, texto «Misión completada» y sticker amarillo con contorno oscuro, con confirmación en `#047857` sobre `#ECFDF5`.
+- «Volver» devuelve a SC-03 con la variante y el avance conservados, y el foco en la fila de origen. Una marcación repetida conserva el mismo sticker. Si la misión era la última pendiente, continúa a SC-05 con su confirmación y sticker.
+- Incluye variantes de lectura, activa pendiente y activa completada. Si el detalle deja de estar disponible, vuelve a la lista con aviso si el circuito existe. Evita esqueletos para texto que ya está cargado con el circuito.
+- Mantén texto alternativo para imagen informativa, foco visible y botón de mínimo 48 px de alto. La ubicación es textual y la acción de completar es manual, sin mapa ni verificación de visita.

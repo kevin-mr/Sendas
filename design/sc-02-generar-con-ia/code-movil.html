@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "warning-surface": "#FFFBEB", "surface-container-low": "#f2f3ff", "secondary-fixed-dim": "#c0c1ff", "primary-hover": "#00A886", "warning": "#92400E", "surface-variant": "#dae2fd", "on-secondary": "#ffffff", "secondary-strong": "#4338CA", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", "on-surface": "#131b2e", "info": "#4338CA", "on-background": "#131b2e", "on-error": "#ffffff", "on-secondary-fixed-variant": "#2f2ebe", "on-primary-fixed-variant": "#005140", "inverse-on-surface": "#eef0ff", "outline": "#6c7a74", "on-tertiary-fixed": "#3d0600", "tertiary-fixed-dim": "#ffb4a3", "surface": "#FFFFFF", "on-secondary-fixed": "#07006c", "outline-variant": "#bbcac3", "on-surface-variant": "#3c4a44", "info-surface": "#EEF2FF", "surface-container": "#eaedff", "text-muted": "#475569", "secondary": "#4648d4", "success": "#047857", "surface-tint": "#006b55", "on-secondary-container": "#fffbff", "tertiary": "#ae3115", "background": "#faf8ff", "tertiary-fixed": "#ffdad2", "tertiary-container": "#ff7c5e", "sun": "#FBBF24", "canvas": "#F8FAFC", "on-tertiary-container": "#731300", "secondary-fixed": "#e1e0ff", "surface-dim": "#d2d9f4", "on-tertiary-fixed-variant": "#8c1900", "primary-fixed": "#6dfad2", "control-border": "#64748B", "primary": "#006b55", "on-primary-fixed": "#002018", "primary-fixed-dim": "#4bddb7", "on-primary": "#ffffff", "error-container": "#ffdad6", "surface-bright": "#faf8ff", "on-primary-container": "#004233", "secondary-container": "#6063ee", "success-surface": "#ECFDF5", "inverse-primary": "#4bddb7", "error-surface": "#FEF2F2", "surface-container-highest": "#dae2fd", "primary-container": "#00b894", "border": "#E2E8F0", "inverse-surface": "#283044", "error": "#B91C1C", "surface-container-high": "#e2e7ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-3xl": "3rem", "space-lg": "1rem", "space-xl": "1.5rem", "gutter": "1rem", "space-md": "0.75rem", "margin-desktop": "2rem", "space-4xl": "4rem", "margin": "1rem", "space-2xl": "2rem", "space-xs": "0.25rem", "margin-tablet": "1.5rem", "gutter-desktop": "1.5rem" }, fontFamily: { "headline-xl-mobile": ["Poppins"], "headline-lg": ["Poppins"], "headline-md": ["Poppins"], "label-md": ["DM Sans"], "body-sm": ["DM Sans"], "headline-xl": ["Poppins"], "button-text": ["DM Sans"], "body-lg": ["DM Sans"] }, fontSize: { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["22px", { "lineHeight": "30px", "fontWeight": "600" }], "headline-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "button-text": ["16px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#F8FAFC;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-canvas text-on-surface font-body-lg text-body-lg min-h-screen flex flex-col antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><button aria-label="Volver" class="flex items-center gap-space-xs min-h-[44px] min-w-[44px] -ml-2 px-2 text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_back</span><span class="font-button-text text-button-text font-bold">Volver</span></button><div class="flex items-center"><span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Sendas<span class="text-primary-container">.</span></span></div><div class="flex items-center justify-end min-w-[44px]"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full bg-canvas pt-16 pb-safe"><div class="flex flex-col w-full pb-8">
+<!-- Interactive State Switcher for UX Simulation -->
+<aside aria-label="Simulador de estados UX" class="bg-surface-container-high px-margin py-space-sm mb-space-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-secondary-strong font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+        Simulador de estados UX:
+      </span>
+<span class="font-body-sm text-body-sm text-text-muted" id="active-state-label">Estado actual: Demo</span>
+</div>
+<div aria-label="Opciones de simulación de estado" class="flex gap-space-xs overflow-x-auto pb-1 scrollbar-none" role="group">
+<button class="state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-secondary text-on-secondary shrink-0 transition-all" id="btn-state-demo" onclick="setUxState('demo')" type="button">Demo</button>
+<button class="state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface text-on-surface shrink-0 hover:bg-surface-variant transition-all" id="btn-state-empty" onclick="setUxState('empty')" type="button">Vacío</button>
+<button class="state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface text-on-surface shrink-0 hover:bg-surface-variant transition-all" id="btn-state-error" onclick="setUxState('error')" type="button">Inválido</button>
+<button class="state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface text-on-surface shrink-0 hover:bg-surface-variant transition-all" id="btn-state-loading" onclick="setUxState('loading')" type="button">Espera</button>
+<button class="state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface text-on-surface shrink-0 hover:bg-surface-variant transition-all" id="btn-state-failed" onclick="setUxState('failed')" type="button">Fallo</button>
+<button class="state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface text-on-surface shrink-0 hover:bg-surface-variant transition-all" id="btn-state-inviable" onclick="setUxState('inviable')" type="button">Inviable</button>
+</div>
+</aside>
+<!-- Top Circuit Alternative Banner -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">explore</span>
+<span class="font-body-sm text-body-sm text-on-surface">¿Prefieres una ruta estándar?</span>
+</div>
+<button class="font-label-md text-label-md text-secondary-strong hover:underline font-bold py-1 px-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-strong" onclick="alert('Redirigiendo al Circuito Oficial Preparado de Tarija...')" type="button">
+        Ver preparado
+      </button>
+</div>
+</div>
+<!-- Primary Page Header -->
+<header class="px-margin mb-space-lg flex flex-col gap-space-xs">
+<div class="flex items-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-info-surface text-secondary-strong font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+        Generación asistida
+      </span>
+</div>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tight">
+      Generar circuito con IA
+    </h1>
+<p class="font-body-lg text-body-lg text-text-muted">
+      Arma una ruta cultural personalizada por el casco viejo y miradores de Tarija según tu ritmo y preferencias.
+    </p>
+</header>
+<!-- VIEW 1: Form View (Default, Empty, Invalid) -->
+<section class="px-margin flex flex-col" id="view-form">
+<form class="flex flex-col gap-space-lg bg-surface rounded-xl p-space-lg shadow-sm" id="ai-circuit-form" novalidate="" onsubmit="event.preventDefault(); simulateSubmit();">
+<!-- Field 1: Tiempo disponible -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface font-semibold mb-space-sm flex items-center justify-between" for="time-input">
+<span>Tiempo disponible <span aria-hidden="true" class="text-tertiary">*</span></span>
+<span class="font-body-sm text-body-sm text-text-muted font-normal">A pie</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[20px] pointer-events-none">schedule</span>
+<input aria-describedby="time-help time-error" class="w-full h-12 pl-10 pr-14 rounded-xl bg-surface text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-2 focus:ring-secondary-strong transition-all shadow-sm" id="time-input" max="360" min="15" name="time" type="number" value="60"/>
+<span class="absolute right-3 font-label-md text-label-md text-text-muted font-semibold pointer-events-none">min</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1.5 flex items-start gap-1" id="time-help">
+<span class="material-symbols-outlined text-[16px] text-text-muted shrink-0 mt-0.5">info</span>
+<span>Recomendado: mínimo 45 min para completar al menos 3 misiones.</span>
+</p>
+<div class="hidden font-body-sm text-body-sm text-error mt-1.5 items-center gap-1" id="time-error">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">error</span>
+<span>El tiempo mínimo requerido para calcular un circuito es de 30 minutos.</span>
+</div>
+</div>
+<!-- Field 2: Clima previsto -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface font-semibold mb-space-sm" for="weather-select">
+          Clima previsto <span aria-hidden="true" class="text-tertiary">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[20px] pointer-events-none">rainy</span>
+<select aria-describedby="weather-help" class="w-full h-12 pl-10 pr-10 rounded-xl bg-surface text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-2 focus:ring-secondary-strong appearance-none transition-all shadow-sm" id="weather-select" name="weather">
+<option selected="" value="rain">Lluvia o chubascos (prioriza paradas techadas)</option>
+<option value="clear">Despejado y soleado (prioriza plazas y miradores)</option>
+<option value="cloudy">Templado y nublado (óptimo para caminatas largas)</option>
+<option value="hot">Calor intenso (rutas con sombra y descansos)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-text-muted text-[20px] pointer-events-none">expand_more</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1.5 flex items-start gap-1" id="weather-help">
+<span class="material-symbols-outlined text-[16px] text-text-muted shrink-0 mt-0.5">tips_and_updates</span>
+<span>Indicado por ti para priorizar museos o iglesias si llueve.</span>
+</p>
+</div>
+<!-- Field 3: Cantidad de personas -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface font-semibold mb-space-sm" for="people-input">
+          Cantidad de personas <span aria-hidden="true" class="text-tertiary">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[20px] pointer-events-none">group</span>
+<input aria-describedby="people-help" class="w-full h-12 pl-10 pr-24 rounded-xl bg-surface text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-2 focus:ring-secondary-strong transition-all shadow-sm" id="people-input" max="30" min="1" name="people" type="number" value="2"/>
+<span class="absolute right-3 font-label-md text-label-md text-text-muted font-semibold pointer-events-none">personas</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1.5 flex items-start gap-1" id="people-help">
+<span class="material-symbols-outlined text-[16px] text-text-muted shrink-0 mt-0.5">directions_walk</span>
+<span>Ajusta el ritmo de caminata y costos grupales de ingreso.</span>
+</p>
+</div>
+<!-- Field 4: Presupuesto total del grupo -->
+<div class="flex flex-col">
+<div class="flex items-center justify-between mb-space-sm">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="budget-input">
+            Presupuesto total del grupo <span aria-hidden="true" class="text-tertiary">*</span>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-surface text-success font-label-md text-[12px] font-bold">
+            Acepta Bs 0 (Gratuito)
+          </span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-[20px] pointer-events-none">account_balance_wallet</span>
+<input aria-describedby="budget-help" class="w-full h-12 pl-10 pr-12 rounded-xl bg-surface text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-2 focus:ring-secondary-strong transition-all shadow-sm" id="budget-input" min="0" name="budget" step="5" type="number" value="40"/>
+<span class="absolute right-3 font-label-md text-label-md text-text-muted font-bold pointer-events-none">Bs</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1.5 flex items-start gap-1" id="budget-help">
+<span class="material-symbols-outlined text-[16px] text-text-muted shrink-0 mt-0.5">savings</span>
+<span>Ingresa 0 para excluir museos con entrada de pago.</span>
+</p>
+</div>
+<!-- Form Main Actions -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<button class="w-full min-h-[48px] bg-secondary-strong hover:bg-secondary text-on-secondary font-button-text text-button-text rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-strong" id="btn-submit" type="submit">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Generar circuito</span>
+</button>
+<button class="w-full min-h-[48px] bg-surface text-secondary-strong font-button-text text-button-text rounded-xl flex items-center justify-center hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-secondary-strong" onclick="history.back()" type="button">
+          Cancelar y volver
+        </button>
+<button class="w-full min-h-[48px] bg-success-surface text-success font-button-text text-button-text rounded-xl flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors focus:outline-none focus:ring-2 focus:ring-success" onclick="alert('Cargando ruta patrimonial oficial completa: La Loma de San Juan, San Roque y Casa Dorada.')" type="button">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Usar circuito oficial preparado</span>
+</button>
+</div>
+</form>
+</section>
+<!-- VIEW 2: Waiting / Generation State -->
+<section class="hidden px-margin flex flex-col" id="view-loading">
+<div class="bg-surface rounded-xl p-space-xl flex flex-col items-center text-center shadow-sm">
+<div class="relative w-24 h-24 mb-space-lg flex items-center justify-center">
+<!-- Tactile AI Sparkle Robot Animation Container -->
+<div class="absolute inset-0 rounded-full bg-surface-variant animate-ping opacity-30"></div>
+<div class="relative w-20 h-20 rounded-full bg-info-surface flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[44px] text-secondary-strong animate-bounce">smart_toy</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold mb-space-sm">
+<span class="material-symbols-outlined text-[16px] animate-spin">sync</span>
+        Inteligencia cultural activa
+      </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">
+        Buscando lugares para tu recorrido...
+      </h2>
+<p class="font-body-lg text-body-lg text-text-muted mb-space-xl max-w-xs">
+        Analizando horarios de monumentos tarijeños, accesibilidad de veredas y resguardo para clima lluvioso.
+      </p>
+<!-- Simulated Progress Indicator -->
+<div class="w-full bg-surface-container rounded-full h-2 mb-2 overflow-hidden">
+<div class="bg-secondary-strong h-2 rounded-full w-2/3 animate-pulse"></div>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Optimizando 4 paradas consecutivas</span>
+</div>
+</section>
+<!-- VIEW 3: Failure State -->
+<section class="hidden px-margin flex flex-col" id="view-failed">
+<div class="bg-surface rounded-xl p-space-xl flex flex-col items-center text-center shadow-sm">
+<div class="w-16 h-16 rounded-full bg-error-surface text-error flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[36px]">cloud_off</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">
+        No pudimos generar el circuito
+      </h2>
+<p class="font-body-lg text-body-lg text-text-muted mb-space-xl">
+        Ocurrió un error al consultar el motor de síntesis de rutas de Tarija. Tus datos siguen a salvo.
+      </p>
+<div class="w-full flex flex-col gap-space-sm">
+<button class="w-full min-h-[48px] bg-secondary-strong hover:bg-secondary text-on-secondary font-button-text text-button-text rounded-xl flex items-center justify-center gap-2 shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-secondary-strong" onclick="setUxState('loading'); setTimeout(() =&gt; setUxState('demo'), 1200);" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+<span>Reintentar</span>
+</button>
+<button class="w-full min-h-[48px] bg-surface-container-low text-secondary-strong font-button-text text-button-text rounded-xl flex items-center justify-center transition-colors" onclick="setUxState('demo')" type="button">
+          Revisar los datos ingresados
+        </button>
+</div>
+</div>
+</section>
+<!-- VIEW 4: Infeasibility State -->
+<section class="hidden px-margin flex flex-col" id="view-inviable">
+<div class="bg-surface rounded-xl p-space-xl flex flex-col items-center text-center shadow-sm">
+<div class="w-16 h-16 rounded-full bg-warning-surface text-warning flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[36px]">route</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">
+        No encontramos un circuito para estas condiciones
+      </h2>
+<p class="font-body-lg text-body-lg text-text-muted mb-space-xl">
+        Con 15 minutos de tiempo y bajo lluvia intensa no es factible enlazar paradas con misión sin salir de resguardo. Te sugerimos ampliar el tiempo o elegir el circuito estándar.
+      </p>
+<div class="w-full flex flex-col gap-space-sm">
+<button class="w-full min-h-[48px] bg-secondary-strong text-on-secondary font-button-text text-button-text rounded-xl flex items-center justify-center gap-2 shadow-md hover:bg-secondary transition-all focus:outline-none focus:ring-2 focus:ring-secondary-strong" onclick="applyFeasibleRecommendations()" type="button">
+<span class="material-symbols-outlined text-[20px]">magic_button</span>
+<span>Ajustar a 45 min y reintentar</span>
+</button>
+<button class="w-full min-h-[48px] bg-success-surface text-success font-button-text text-button-text rounded-xl flex items-center justify-center gap-2" onclick="alert('Abriendo circuito preparado La Ronda de los Templos...')" type="button">
+<span class="material-symbols-outlined text-[20px]">navigation</span>
+<span>Usar circuito oficial preparado</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Informational Footnote Card -->
+<footer class="px-margin mt-space-lg">
+<div class="bg-surface rounded-xl p-space-md flex items-start gap-space-md shadow-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold mb-0.5">Patrimonio tarijeño verificado</span>
+<p class="font-body-sm text-body-sm text-text-muted">
+          Todos los circuitos integran paradas históricas catalogadas del centro de Tarija (Casa Dorada, Castillo Azul, San Francisco). Operativo 100% sin GPS obligatorio ni conexión permanente.
+        </p>
+</div>
+</div>
+</footer>
+</div>
+<script>
+  function setUxState(state) {
+    const states = ['demo', 'empty', 'error', 'loading', 'failed', 'inviable'];
+    
+    // Update active tab buttons visual state
+    states.forEach(s => {
+      const btn = document.getElementById(`btn-state-${s}`);
+      if (btn) {
+        if (s === state) {
+          btn.className = 'state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-secondary text-on-secondary shrink-0 transition-all font-bold';
+        } else {
+          btn.className = 'state-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface text-on-surface shrink-0 hover:bg-surface-variant transition-all font-normal';
+        }
+      }
+    });
+
+    const activeLabel = document.getElementById('active-state-label');
+    const viewForm = document.getElementById('view-form');
+    const viewLoading = document.getElementById('view-loading');
+    const viewFailed = document.getElementById('view-failed');
+    const viewInviable = document.getElementById('view-inviable');
+
+    const timeInput = document.getElementById('time-input');
+    const weatherSelect = document.getElementById('weather-select');
+    const peopleInput = document.getElementById('people-input');
+    const budgetInput = document.getElementById('budget-input');
+    const timeError = document.getElementById('time-error');
+
+    // Reset views
+    viewForm.classList.add('hidden');
+    viewLoading.classList.add('hidden');
+    viewFailed.classList.add('hidden');
+    viewInviable.classList.add('hidden');
+
+    // Reset validation styles
+    timeError.classList.add('hidden');
+    timeError.classList.remove('flex');
+    timeInput.classList.remove('bg-error-surface', 'text-error');
+
+    switch (state) {
+      case 'demo':
+        activeLabel.textContent = 'Estado actual: Demo';
+        viewForm.classList.remove('hidden');
+        timeInput.value = '60';
+        weatherSelect.value = 'rain';
+        peopleInput.value = '2';
+        budgetInput.value = '40';
+        break;
+
+      case 'empty':
+        activeLabel.textContent = 'Estado actual: Formulario vacío';
+        viewForm.classList.remove('hidden');
+        timeInput.value = '';
+        weatherSelect.value = 'clear';
+        peopleInput.value = '';
+        budgetInput.value = '';
+        break;
+
+      case 'error':
+        activeLabel.textContent = 'Estado actual: Campo inválido';
+        viewForm.classList.remove('hidden');
+        timeInput.value = '10'; // Invalid: below threshold
+        weatherSelect.value = 'rain';
+        peopleInput.value = '2';
+        budgetInput.value = '40';
+        timeError.classList.remove('hidden');
+        timeError.classList.add('flex');
+        timeInput.classList.add('bg-error-surface');
+        timeInput.focus();
+        break;
+
+      case 'loading':
+        activeLabel.textContent = 'Estado actual: Espera';
+        viewLoading.classList.remove('hidden');
+        break;
+
+      case 'failed':
+        activeLabel.textContent = 'Estado actual: Fallo de red';
+        viewFailed.classList.remove('hidden');
+        break;
+
+      case 'inviable':
+        activeLabel.textContent = 'Estado actual: Inviabilidad';
+        viewInviable.classList.remove('hidden');
+        break;
+    }
+  }
+
+  function simulateSubmit() {
+    const timeVal = parseInt(document.getElementById('time-input').value, 10);
+    if (!timeVal || timeVal < 30) {
+      setUxState('error');
+      return;
+    }
+    setUxState('loading');
+    setTimeout(() => {
+      alert('¡Circuito Tarija generado con éxito! Cargando mapa interactivo...');
+      setUxState('demo');
+    }, 1600);
+  }
+
+  function applyFeasibleRecommendations() {
+    setUxState('demo');
+    document.getElementById('time-input').value = '45';
+  }
+</script></main></body></html>

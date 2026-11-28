@@ -1,0 +1,9 @@
+# Prompt de Stitch · SC-02 Generar circuito con IA
+
+Diseña únicamente **Generar circuito con IA** para Sendas, app web en español para residentes de Tarija. Aplica [DESIGN.md](../DESIGN.md) y [STITCH_MASTER_PROMPT.md](../STITCH_MASTER_PROMPT.md). Usa fondo `#F8FAFC`, superficie blanca, pizarra `#0F172A`, títulos Poppins, cuerpo DM Sans e iconos Lucide. En móvil de 390 px, usa una columna con margen de 16 px. Centra la columna de hasta 640 px en escritorio.
+
+- Coloca barra superior con «Volver» a SC-01, título y formulario de cuatro campos con etiquetas persistentes. Incluye «Tiempo disponible» en min, selector «Clima previsto», «Cantidad de personas» y «Presupuesto total» en Bs para todo el grupo. El presupuesto acepta cero y los cuatro valores son obligatorios.
+- Usa campos de 48 px, borde `#64748B` y radio de 12 px. El botón «Generar circuito» usa índigo profundo `#4338CA` con blanco. Para la variante de demo muestra 60 min, lluvia, 2 personas y Bs 40.
+- Genera versiones del mismo frame para formulario vacío, completado, campo inválido, espera, fallo o timeout e inviabilidad. En validación, indica qué corregir junto al campo en `#B91C1C` y conserva los demás valores. En espera, muestra «Buscando lugares para tu recorrido…» con indicador accesible, conserva los valores y bloquea envíos simultáneos.
+- En fallo, muestra «No pudimos generar el circuito», «Reintentar» y «Ver circuito preparado». En inviabilidad, «No encontramos un circuito para estas condiciones» y añade «Ajustar datos». «Ver circuito preparado» permanece accesible durante la espera y abre SC-03 en modo preparado. Un resultado válido abre SC-03 en vista previa del generado. Mantén conservados los datos al reintentar.
+- Usa un solo H1, foco de 2 px, error junto a su campo, texto e icono para los estados y controles accesibles por teclado. El selector representa el clima indicado por la persona, sin pronóstico automático ni mapa.

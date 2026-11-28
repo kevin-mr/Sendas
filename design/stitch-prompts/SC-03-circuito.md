@@ -1,0 +1,9 @@
+# Prompt de Stitch · SC-03 Circuito
+
+Diseña únicamente **Circuito** para Sendas, app web en español para residentes de Tarija. Aplica [DESIGN.md](../DESIGN.md) y [STITCH_MASTER_PROMPT.md](../STITCH_MASTER_PROMPT.md). Usa fondo `#F8FAFC`, tarjetas blancas, pizarra `#0F172A`, títulos Poppins, texto DM Sans y contornos suaves. Genera variantes de un mismo frame para vista previa preparada, vista previa generada y recorrido activo.
+
+- Conserva la misma cabecera con retorno, título, Tarija, foto local opcional 16:9 y lista vertical ordenada. Cada fila incluye ordinal, nombre y acción para abrir SC-04. En la maqueta, muestra cinco paradas para el preparado y un total propio para el generado.
+- En vista previa muestra estimaciones disponibles y «Iniciar circuito» como acción principal en jade `#00B894`, texto pizarra y borde `#047857`. Si el costo total del generado es desconocido, muestra «No podemos confirmar el costo total» en `#92400E` sobre `#FFFBEB`. En ensayo local, identifica la variante «Itinerario simulado».
+- Al iniciar, permanece en esta pantalla y cambia a la variante activa con avance cero. Muestra «N de M misiones completadas», barra de 8 px con pista `#E2E8F0` y relleno `#047857`, y estados pendiente y completada con texto e icono en las filas. Al volver de SC-04, conserva la variante, la posición y el progreso. La marcación se realiza en el detalle de la parada.
+- Diseña un esqueleto de la lista mientras carga el activo. Si falta el itinerario, el retorno va a Inicio con aviso. Ante circuito inválido o sin paradas, ofrece volver al origen o abrir el preparado si está disponible.
+- Entrega frames de 390 y 1440 px que compartan componentes. En móvil, margen de 16 px con acción de inicio fija al pie solo si respeta el área segura y deja visible el foco. Mantén el orden semántico, navegación por teclado, texto visible y objetivos táctiles de 44 × 44 px.

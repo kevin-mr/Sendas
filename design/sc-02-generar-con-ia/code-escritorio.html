@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SC-02 · Generar circuito con IA - Sendas</title>
+  <!-- Google Fonts: Poppins (600, 700) & DM Sans (400, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jade: '#00B894',
+            'jade-hover': '#00A886',
+            'jade-dark': '#047857',
+            indigo: '#6366F1',
+            'indigo-deep': '#4338CA',
+            'indigo-deep-hover': '#3730A3',
+            coral: '#FF6B4A',
+            sun: '#FBBF24',
+            canvas: '#F8FAFC',
+            surface: '#FFFFFF',
+            slate: '#0F172A',
+            'slate-muted': '#475569',
+            border: '#E2E8F0',
+            'control-border': '#64748B',
+            'error-red': '#B91C1C',
+            'error-surface': '#FEF2F2',
+            'warning-brown': '#92400E',
+            'warning-surface': '#FFFBEB',
+            'info-surface': '#EEF2FF',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'system-ui', 'sans-serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            'control': '12px',
+            'card': '16px',
+            'feature': '24px',
+            'pill': '9999px',
+          },
+          boxShadow: {
+            'card': '0 2px 8px rgba(15, 23, 42, 0.06)',
+            'focus': '0 0 0 2px #FFFFFF, 0 0 0 4px #4338CA',
+            'focus-error': '0 0 0 2px #FFFFFF, 0 0 0 4px #B91C1C',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+    input:focus, select:focus, button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #4338CA;
+    }
+    .input-error:focus {
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #B91C1C !important;
+    }
+    /* Estilos de transición */
+    .fade-transition {
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
+  <header class="bg-surface border-b border-border sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Botón Volver a SC-01 -->
+        <a href="#volver-inicio" onclick="alert('Navegando a SC-01 · Inicio'); return false;" class="inline-flex items-center gap-2 text-slate-muted hover:text-slate font-medium text-sm px-3 py-2 rounded-control border border-transparent hover:border-border transition-colors focus-visible:outline-none" aria-label="Volver a Inicio">
+          <i data-lucide="arrow-left" class="w-5 h-5 text-slate"></i>
+          <span class="hidden sm:inline">Volver</span>
+        </a>
+        <div class="h-5 w-[1px] bg-border mx-1"></div>
+        <!-- Logo / Marca Sendas -->
+        <div class="flex items-center gap-1.5 font-poppins font-bold text-xl text-slate tracking-tight">
+          <span>Sendas</span>
+          <span class="w-2 h-2 rounded-full bg-jade inline-block"></span>
+        </div>
+      </div>
+
+      <!-- Indicador o enlace secundario -->
+      <a href="#circuito-preparado" onclick="alert('Abriendo SC-03 en modo Circuito Preparado'); return false;" class="text-xs sm:text-sm font-semibold text-jade-dark hover:text-jade flex items-center gap-1.5 py-1.5 px-3 rounded-pill bg-[#ECFDF5] border border-jade/30 transition-colors">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>Ver circuito preparado</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: Max 640px centrado en escritorio, 1 col margen 16px en móvil -->
+  <main class="flex-grow w-full max-w-[640px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- SELECTOR INTERACTIVO DE VARIANTES (Para demo y evaluación de todos los estados solicitados) -->
+    <section class="mb-6 p-3 bg-white rounded-card border border-border shadow-card" aria-label="Variantes de prueba">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-deep"></i>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-muted">Modo de visualización / Estado demo</span>
+        </div>
+        <span class="text-[11px] bg-info-surface text-indigo-deep px-2 py-0.5 rounded-full font-semibold">Simulador MVP</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+        <button onclick="setMode('demo')" id="btn-demo" class="py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-indigo-deep text-white border-indigo-deep shadow-sm">
+          Demo (60m, lluvia)
+        </button>
+        <button onclick="setMode('empty')" id="btn-empty" class="py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-white text-slate-muted border-border hover:bg-slate-50">
+          Formulario vacío
+        </button>
+        <button onclick="setMode('error-field')" id="btn-error-field" class="py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-white text-slate-muted border-border hover:bg-slate-50">
+          Campo inválido
+        </button>
+        <button onclick="setMode('loading')" id="btn-loading" class="py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-white text-slate-muted border-border hover:bg-slate-50">
+          Espera (Carga)
+        </button>
+        <button onclick="setMode('timeout')" id="btn-timeout" class="py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-white text-slate-muted border-border hover:bg-slate-50">
+          Fallo / Timeout
+        </button>
+        <button onclick="setMode('unviable')" id="btn-unviable" class="py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-white text-slate-muted border-border hover:bg-slate-50">
+          Inviabilidad
+        </button>
+      </div>
+    </section>
+
+    <!-- ENCABEZADO DE PÁGINA (H1 ÚNICO) -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-info-surface text-indigo-deep text-xs font-semibold mb-2.5 border border-indigo/20">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-deep"></i>
+        <span>Generación asistida</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate font-poppins">
+        Generar circuito con IA
+      </h1>
+      <p class="text-slate-muted text-sm sm:text-base mt-1.5">
+        Personaliza tu recorrido histórico-cultural según tu tiempo disponible, el clima pronosticado y tu presupuesto en Tarija.
+      </p>
+    </header>
+
+    <!-- BANNER DE ESTADO DINÁMICO: FALLO / TIMEOUT -->
+    <div id="state-banner-timeout" class="hidden mb-6 p-4 rounded-card bg-error-surface border border-error-red/20 shadow-card fade-transition" role="alert">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-[#FEE2E2] flex items-center justify-center flex-shrink-0 text-error-red mt-0.5">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-grow">
+          <h2 class="text-sm font-bold text-error-red font-poppins">No pudimos generar el circuito</h2>
+          <p class="text-xs text-slate mt-1 leading-relaxed">
+            Ocurrió un problema de conexión al procesar los datos de los sitios patrimoniales. Tus datos se mantienen guardados.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-3">
+            <button type="button" onclick="handleRetry()" class="h-10 px-4 rounded-control bg-error-red hover:bg-[#991B1B] text-white text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-error-red">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              <span>Reintentar</span>
+            </button>
+            <a href="#circuito-preparado" onclick="alert('Abriendo SC-03 en modo Circuito Preparado'); return false;" class="h-10 px-3.5 rounded-control bg-white hover:bg-slate-50 text-slate font-bold text-xs border border-border transition-colors flex items-center gap-1.5 focus-visible:outline-none">
+              <i data-lucide="compass" class="w-3.5 h-3.5 text-jade-dark"></i>
+              <span>Ver circuito preparado</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER DE ESTADO DINÁMICO: INVIABILIDAD -->
+    <div id="state-banner-unviable" class="hidden mb-6 p-4 rounded-card bg-warning-surface border border-sun/40 shadow-card fade-transition" role="alert">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-[#FEF3C7] flex items-center justify-center flex-shrink-0 text-warning-brown mt-0.5">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-grow">
+          <h2 class="text-sm font-bold text-warning-brown font-poppins">No encontramos un circuito para estas condiciones</h2>
+          <p class="text-xs text-slate mt-1 leading-relaxed">
+            Con el tiempo o presupuesto seleccionado no es posible completar un recorrido con misiones culturales verificadas en Tarija.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-3">
+            <button type="button" onclick="focusField()" class="h-10 px-4 rounded-control bg-warning-brown hover:bg-[#78350F] text-white text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5 focus-visible:outline-none">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span>Ajustar datos</span>
+            </button>
+            <a href="#circuito-preparado" onclick="alert('Abriendo SC-03 en modo Circuito Preparado'); return false;" class="h-10 px-3.5 rounded-control bg-white hover:bg-slate-50 text-slate font-bold text-xs border border-border transition-colors flex items-center gap-1.5 focus-visible:outline-none">
+              <i data-lucide="compass" class="w-3.5 h-3.5 text-jade-dark"></i>
+              <span>Ver circuito preparado</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TARJETA DEL FORMULARIO PRINCIPAL -->
+    <div class="bg-surface rounded-card border border-border shadow-card p-5 sm:p-6 fade-transition relative">
+
+      <!-- OVERLAY DE ESPERA (ESTADO DE CARGA ACCESIBLE) -->
+      <div id="loading-overlay" class="hidden absolute inset-0 bg-surface/95 backdrop-blur-[2px] rounded-card z-20 flex-col items-center justify-center p-6 text-center fade-transition" aria-live="polite" aria-busy="true">
+        <!-- Ilustración del robot IA blanco con ribetes índigo y cara pizarra/jade -->
+        <div class="w-20 h-20 bg-info-surface rounded-2xl border-2 border-indigo flex items-center justify-center relative shadow-sm mb-4">
+          <div class="w-14 h-12 bg-white rounded-xl border border-indigo-deep flex flex-col items-center justify-center relative p-1">
+            <!-- Orejitas/Antenas -->
+            <div class="absolute -top-1.5 w-2 h-1.5 bg-coral rounded-full"></div>
+            <!-- Pantalla / Cara Pizarra -->
+            <div class="w-11 h-7 bg-slate rounded-lg flex items-center justify-center gap-1.5 px-1">
+              <span class="w-2 h-2 rounded-full bg-jade animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-jade animate-pulse"></span>
+            </div>
+            <!-- Ribetes laterales -->
+            <div class="w-6 h-1 bg-indigo-deep rounded-full mt-1"></div>
+          </div>
+          <!-- Spinner orbital -->
+          <div class="absolute -inset-2 border-2 border-transparent border-t-indigo-deep border-r-indigo-deep rounded-full animate-spin"></div>
+        </div>
+
+        <h2 class="text-base sm:text-lg font-bold text-slate font-poppins">
+          Buscando lugares para tu recorrido…
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-muted max-w-sm mt-1 leading-relaxed">
+          Verificando horarios de conventos, accesos a la Casa Dorada y misiones activas según tus <span class="font-semibold text-slate">60 min</span> y <span class="font-semibold text-slate">lluvia</span>.
+        </p>
+
+        <!-- Indicador accesible de progreso -->
+        <div class="w-full max-w-xs mt-5 bg-border rounded-pill h-2 overflow-hidden">
+          <div class="bg-jade h-full w-2/3 rounded-pill animate-pulse"></div>
+        </div>
+        <p class="text-[11px] text-slate-muted mt-2">Conservando parámetros ingresados...</p>
+
+        <!-- Salida de contingencia requerida: Ver circuito preparado -->
+        <div class="mt-6 pt-4 border-t border-border w-full max-w-xs flex flex-col items-center">
+          <p class="text-xs text-slate-muted mb-2">¿Prefieres no esperar?</p>
+          <a href="#circuito-preparado" onclick="alert('Abriendo SC-03 en modo Circuito Preparado'); return false;" class="text-xs font-bold text-jade-dark hover:text-jade inline-flex items-center gap-1.5 underline decoration-2 underline-offset-4 py-1">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Ver circuito oficial preparado</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- FORMULARIO DE CUATRO CAMPOS OBLIGATORIOS -->
+      <form id="ia-generator-form" onsubmit="handleFormSubmit(event)" novalidate>
+        
+        <div class="space-y-5">
+
+          <!-- CAMPO 1: TIEMPO DISPONIBLE -->
+          <div class="form-group" id="group-time">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="field-time" class="block text-sm font-semibold text-slate">
+                Tiempo disponible <span class="text-coral" aria-hidden="true">*</span>
+              </label>
+              <span class="text-xs text-slate-muted">En minutos</span>
+            </div>
+            
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-muted">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <input 
+                type="number" 
+                id="field-time" 
+                name="time"
+                min="15" 
+                max="360"
+                step="5"
+                placeholder="Ej. 60" 
+                value="60"
+                required
+                aria-describedby="time-help time-error"
+                class="w-full h-12 pl-11 pr-14 rounded-control border border-control-border bg-white text-slate text-base placeholder:text-slate-muted/60 transition-colors focus:border-indigo-deep focus:ring-0">
+              <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-muted">
+                min
+              </div>
+            </div>
+
+            <!-- Ayuda persistente -->
+            <p id="time-help" class="text-xs text-slate-muted mt-1.5 flex items-center gap-1">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-deep"></i>
+              <span>Recomendado: mínimo 45 min para completar al menos 3 misiones.</span>
+            </p>
+            <!-- Mensaje de error (oculto por defecto) -->
+            <p id="time-error" class="hidden text-xs font-semibold text-error-red mt-1.5 flex items-center gap-1" role="alert">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+              <span>Ingresa el tiempo disponible en minutos (mínimo 15).</span>
+            </p>
+          </div>
+
+          <!-- CAMPO 2: CLIMA PREVISTO (Selector manual, sin pronóstico automático) -->
+          <div class="form-group" id="group-weather">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="field-weather" class="block text-sm font-semibold text-slate">
+                Clima previsto <span class="text-coral" aria-hidden="true">*</span>
+              </label>
+              <span class="text-xs text-slate-muted">Condición actual o prevista</span>
+            </div>
+
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-muted">
+                <i data-lucide="cloud-rain" class="w-5 h-5" id="weather-icon"></i>
+              </div>
+              <select 
+                id="field-weather" 
+                name="weather" 
+                required
+                onchange="updateWeatherIcon(this.value)"
+                aria-describedby="weather-help weather-error"
+                class="w-full h-12 pl-11 pr-10 rounded-control border border-control-border bg-white text-slate text-base appearance-none cursor-pointer transition-colors focus:border-indigo-deep focus:ring-0">
+                <option value="lluvia" selected>Lluvia o chubascos (prioriza paradas techadas)</option>
+                <option value="soleado">Soleado / Despejado (rutas al aire libre)</option>
+                <option value="nublado">Nublado o templado</option>
+                <option value="caluroso">Caluroso (rutas con sombra y descansos)</option>
+              </select>
+              <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-muted">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <p id="weather-help" class="text-xs text-slate-muted mt-1.5">
+              Indicado por ti para priorizar museos o iglesias si llueve.
+            </p>
+            <p id="weather-error" class="hidden text-xs font-semibold text-error-red mt-1.5 flex items-center gap-1" role="alert">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+              <span>Selecciona una condición climática válida.</span>
+            </p>
+          </div>
+
+          <!-- CAMPO 3: CANTIDAD DE PERSONAS -->
+          <div class="form-group" id="group-people">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="field-people" class="block text-sm font-semibold text-slate">
+                Cantidad de personas <span class="text-coral" aria-hidden="true">*</span>
+              </label>
+              <span class="text-xs text-slate-muted">Tamaño del grupo</span>
+            </div>
+
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-muted">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <input 
+                type="number" 
+                id="field-people" 
+                name="people" 
+                min="1" 
+                max="25" 
+                step="1"
+                placeholder="Ej. 2" 
+                value="2"
+                required
+                aria-describedby="people-help people-error"
+                class="w-full h-12 pl-11 pr-16 rounded-control border border-control-border bg-white text-slate text-base placeholder:text-slate-muted/60 transition-colors focus:border-indigo-deep focus:ring-0">
+              <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-muted">
+                personas
+              </div>
+            </div>
+
+            <p id="people-help" class="text-xs text-slate-muted mt-1.5">
+              Ajusta el ritmo de caminata y costos grupales de ingreso.
+            </p>
+            <p id="people-error" class="hidden text-xs font-semibold text-error-red mt-1.5 flex items-center gap-1" role="alert">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+              <span>Ingresa cuántas personas participarán (mínimo 1).</span>
+            </p>
+          </div>
+
+          <!-- CAMPO 4: PRESUPUESTO TOTAL (Acepta 0 Bs) -->
+          <div class="form-group" id="group-budget">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="field-budget" class="block text-sm font-semibold text-slate">
+                Presupuesto total del grupo <span class="text-coral" aria-hidden="true">*</span>
+              </label>
+              <span class="text-xs font-medium text-jade-dark bg-[#ECFDF5] px-2 py-0.5 rounded-full">Acepta Bs 0 (Gratuito)</span>
+            </div>
+
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-muted">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </div>
+              <input 
+                type="number" 
+                id="field-budget" 
+                name="budget" 
+                min="0" 
+                max="2000" 
+                step="5"
+                placeholder="0 para solo sitios gratuitos" 
+                value="40"
+                required
+                aria-describedby="budget-help budget-error"
+                class="w-full h-12 pl-11 pr-14 rounded-control border border-control-border bg-white text-slate text-base placeholder:text-slate-muted/60 transition-colors focus:border-indigo-deep focus:ring-0">
+              <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-muted">
+                Bs
+              </div>
+            </div>
+
+            <p id="budget-help" class="text-xs text-slate-muted mt-1.5 flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-jade-dark"></i>
+              <span>Ingresa 0 para excluir museos con entrada de pago.</span>
+            </p>
+            <p id="budget-error" class="hidden text-xs font-semibold text-error-red mt-1.5 flex items-center gap-1" role="alert">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+              <span>Ingresa un presupuesto válido en Bs (o 0 para solo lugares gratuitos).</span>
+            </p>
+          </div>
+
+        </div>
+
+        <!-- ACCIONES DEL FORMULARIO -->
+        <div class="mt-8 pt-5 border-t border-border flex flex-col gap-3">
+          
+          <!-- Botón Principal: Generar circuito (Índigo Profundo #4338CA con blanco, mín 48px) -->
+          <button 
+            type="submit" 
+            id="btn-submit"
+            class="w-full min-h-[48px] h-12 px-6 rounded-control bg-indigo-deep hover:bg-indigo-deep-hover text-white text-base font-bold transition-all shadow-sm flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-deep active:scale-[0.99]">
+            <i data-lucide="sparkles" class="w-5 h-5 text-indigo"></i>
+            <span>Generar circuito</span>
+          </button>
+
+          <!-- Salida alternativa siempre visible -->
+          <div class="flex items-center justify-between pt-2">
+            <a href="#volver-inicio" onclick="alert('Navegando a SC-01 · Inicio'); return false;" class="text-xs font-semibold text-slate-muted hover:text-slate inline-flex items-center gap-1 py-1">
+              <i data-lucide="x" class="w-4 h-4"></i>
+              <span>Cancelar y volver</span>
+            </a>
+
+            <a href="#circuito-preparado" onclick="alert('Abriendo SC-03 en modo Circuito Preparado'); return false;" class="text-xs font-bold text-jade-dark hover:text-jade inline-flex items-center gap-1 py-1">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>Usar circuito oficial preparado</span>
+            </a>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+
+    <!-- NOTA DE ACCESIBILIDAD Y CONFIANZA TARIJA -->
+    <div class="mt-6 flex items-start gap-3 p-3.5 bg-white/70 rounded-card border border-border text-xs text-slate-muted">
+      <i data-lucide="info" class="w-4 h-4 text-indigo-deep flex-shrink-0 mt-0.5"></i>
+      <p class="leading-relaxed">
+        Los itinerarios generados se basan en paradas patrimoniales verificadas del centro histórico de Tarija (horarios de templos y tarifas oficiales). No se requiere GPS ni conexión continua.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- PIE DE PÁGINA DISCRETO -->
+  <footer class="bg-surface border-t border-border mt-8 py-4">
+    <div class="max-w-[640px] mx-auto px-4 text-center text-xs text-slate-muted">
+      Sendas Tarija · Sistema de circuitos históricos y misiones ciudadanas
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE COMPORTAMIENTO Y VARIANTES DEMO -->
+  <script>
+    // Inicializar Lucide Icons
+    lucide.createIcons();
+
+    function updateWeatherIcon(val) {
+      const iconMap = {
+        'lluvia': 'cloud-rain',
+        'soleado': 'sun',
+        'nublado': 'cloud',
+        'caluroso': 'thermometer-sun'
+      };
+      const iconElem = document.getElementById('weather-icon');
+      if (iconElem) {
+        iconElem.setAttribute('data-lucide', iconMap[val] || 'cloud-rain');
+        lucide.createIcons();
+      }
+    }
+
+    // Manejo de modos de la pantalla
+    function setMode(mode) {
+      // Restablecer estilos de botones de variantes
+      const buttons = ['demo', 'empty', 'error-field', 'loading', 'timeout', 'unviable'];
+      buttons.forEach(b => {
+        const btn = document.getElementById(`btn-${b}`);
+        if (btn) {
+          if (b === mode) {
+            btn.className = "py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-indigo-deep text-white border-indigo-deep shadow-sm";
+          } else {
+            btn.className = "py-2 px-2.5 rounded-lg border font-medium text-center transition-all bg-white text-slate-muted border-border hover:bg-slate-50";
+          }
+        }
+      });
+
+      // Elementos del DOM
+      const overlay = document.getElementById('loading-overlay');
+      const bannerTimeout = document.getElementById('state-banner-timeout');
+      const bannerUnviable = document.getElementById('state-banner-unviable');
+      const fieldTime = document.getElementById('field-time');
+      const fieldWeather = document.getElementById('field-weather');
+      const fieldPeople = document.getElementById('field-people');
+      const fieldBudget = document.getElementById('field-budget');
+      const errorTime = document.getElementById('time-error');
+
+      // Ocultar banners por defecto
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      bannerTimeout.classList.add('hidden');
+      bannerUnviable.classList.add('hidden');
+      errorTime.classList.add('hidden');
+      fieldTime.classList.remove('border-error-red', 'input-error');
+
+      if (mode === 'demo') {
+        fieldTime.value = "60";
+        fieldWeather.value = "lluvia";
+        fieldPeople.value = "2";
+        fieldBudget.value = "40";
+        updateWeatherIcon('lluvia');
+      } 
+      else if (mode === 'empty') {
+        fieldTime.value = "";
+        fieldWeather.value = "soleado";
+        fieldPeople.value = "";
+        fieldBudget.value = "";
+        updateWeatherIcon('soleado');
+        fieldTime.focus();
+      } 
+      else if (mode === 'error-field') {
+        fieldTime.value = ""; // tiempo inválido
+        fieldWeather.value = "lluvia";
+        fieldPeople.value = "2";
+        fieldBudget.value = "40";
+        errorTime.classList.remove('hidden');
+        fieldTime.classList.add('border-error-red', 'input-error');
+        fieldTime.focus();
+      } 
+      else if (mode === 'loading') {
+        fieldTime.value = "60";
+        fieldWeather.value = "lluvia";
+        fieldPeople.value = "2";
+        fieldBudget.value = "40";
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      } 
+      else if (mode === 'timeout') {
+        fieldTime.value = "60";
+        fieldWeather.value = "lluvia";
+        fieldPeople.value = "2";
+        fieldBudget.value = "40";
+        bannerTimeout.classList.remove('hidden');
+        bannerTimeout.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } 
+      else if (mode === 'unviable') {
+        fieldTime.value = "15"; // tiempo insuficiente para misiones viables
+        fieldWeather.value = "lluvia";
+        fieldPeople.value = "2";
+        fieldBudget.value = "0";
+        bannerUnviable.classList.remove('hidden');
+        bannerUnviable.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      lucide.createIcons();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const time = document.getElementById('field-time').value;
+      const errorTime = document.getElementById('time-error');
+      const fieldTime = document.getElementById('field-time');
+
+      if (!time || parseInt(time) < 15) {
+        errorTime.classList.remove('hidden');
+        fieldTime.classList.add('border-error-red', 'input-error');
+        fieldTime.focus();
+        return;
+      }
+
+      // Simular transición a espera y luego apertura de SC-03
+      setMode('loading');
+      setTimeout(() => {
+        alert('¡Circuito con IA generado exitosamente! Abriendo SC-03 en vista previa del itinerario personalizado.');
+        setMode('demo');
+      }, 1600);
+    }
+
+    function handleRetry() {
+      setMode('loading');
+      setTimeout(() => {
+        alert('Reintento completado: Abriendo SC-03 en vista previa.');
+        setMode('demo');
+      }, 1400);
+    }
+
+    function focusField() {
+      document.getElementById('field-time').focus();
+    }
+  </script>
+</body>
+</html>
