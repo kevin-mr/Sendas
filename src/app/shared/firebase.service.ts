@@ -15,7 +15,7 @@ export class FirebaseService {
     if (!this.auth) {
       this.auth = getAuth(this.getApp());
       if (environment.useEmulators) {
-        connectAuthEmulator(this.auth, 'http://127.0.0.1:9099');
+        connectAuthEmulator(this.auth, 'http://127.0.0.1:9099', { disableWarnings: true });
       }
     }
     return this.auth;
