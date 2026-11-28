@@ -23,7 +23,7 @@
           <p>{{ item.visitReason }}</p>
         </section>
         <section class="surface stop-narrative">
-          <h2 class="section-heading"><svg lucideBookOpen aria-hidden="true"></svg> Dato histórico-cultural</h2>
+          <h2 class="section-heading"><svg lucideBookOpen aria-hidden="true"></svg> {{ item.category ? 'Dato de la parada' : 'Dato histórico-cultural' }}</h2>
           <p>{{ item.culturalFact }}</p>
         </section>
 

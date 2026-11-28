@@ -12,7 +12,7 @@
     "source": { "enum": ["prepared", "gemini", "fixture"] },
     "title": { "$ref": "#/definitions/label" },
     "city": { "const": "Tarija" },
-    "theme": { "const": "historico-cultural" },
+    "theme": { "enum": ["historico-cultural", "exploracion-local"] },
     "stops": {
       "type": "array",
       "minItems": 2,
@@ -72,6 +72,9 @@
         "location": { "$ref": "#/definitions/text" },
         "visitReason": { "$ref": "#/definitions/text" },
         "culturalFact": { "$ref": "#/definitions/text" },
+        "category": { "enum": ["Histórica", "Cultural", "Actividad", "Café", "Restaurante", "Naturaleza"] },
+        "visitMinutes": { "type": "integer", "minimum": 1, "maximum": 1440 },
+        "travelMinutesFromPrevious": { "type": "integer", "minimum": 0, "maximum": 1440 },
         "openingHours": { "$ref": "#/definitions/text" },
         "accessNotes": { "$ref": "#/definitions/text" },
         "estimatedGroupCostBob": { "$ref": "#/definitions/cost" },

@@ -12,7 +12,7 @@ export interface Circuit {
   source: 'prepared' | 'gemini' | 'fixture';
   title: string;
   city: 'Tarija';
-  theme: 'historico-cultural';
+  theme: 'historico-cultural' | 'exploracion-local';
   stops: Stop[];
   estimatedMinutes: number | null;
   estimatedTotalBob: number | null;
@@ -26,6 +26,9 @@ export interface Stop {
   location: string;
   visitReason: string;
   culturalFact: string;
+  category?: 'Histórica' | 'Cultural' | 'Actividad' | 'Café' | 'Restaurante' | 'Naturaleza';
+  visitMinutes?: number;
+  travelMinutesFromPrevious?: number;
   openingHours?: string;
   accessNotes?: string;
   estimatedGroupCostBob?: number;

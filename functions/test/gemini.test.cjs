@@ -12,15 +12,23 @@ test('valida cuatro campos y admite presupuesto cero', () => {
 });
 
 test('normaliza costos parciales y rechaza superar presupuesto o tiempo', () => {
-  const raw = { ...example, status: 'ok', estimatedMinutes: 30, estimatedTotalBob: 30 };
+  const raw = { ...example, status: 'ok', estimatedTotalBob: 30, stops: example.stops.map((stop, index) => ({
+    ...stop, category: index ? 'Café' : 'Naturaleza', visitMinutes: 20, travelMinutesFromPrevious: index ? 10 : 0,
+  })) };
   const result = normalizeResult(JSON.stringify(raw), input).circuit;
   assert.equal(result.estimatedTotalBob, null);
   assert.equal(result.source, 'gemini');
+  assert.equal(result.estimatedMinutes, 50);
   assert.equal(new Set(result.stops.map((stop) => stop.mission.id)).size, 2);
   for (const candidate of [
-    { ...raw, estimatedMinutes: 70 },
+    { ...raw, stops: [raw.stops[0], { ...raw.stops[1], travelMinutesFromPrevious: 25 }] },
     { ...raw, estimatedTotalBob: 41 },
     { ...raw, stops: [{ ...raw.stops[0], estimatedGroupCostBob: 41 }, raw.stops[1]] },
     { status: 'no_feasible' },
   ]) assert.throws(() => normalizeResult(JSON.stringify(candidate), input), { code: 'failed-precondition' });
+});
+
+test('rechaza un circuito generado sin tiempos de traslado', () => {
+  const stops = example.stops.map((stop) => ({ ...stop, category: 'Actividad', visitMinutes: 10 }));
+  assert.throws(() => normalizeResult(JSON.stringify({ ...example, status: 'ok', stops }), input), /traslado/);
 });

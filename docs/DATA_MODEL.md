@@ -121,3 +121,5 @@ El contrato conserva los códigos de `HttpsError` y un mensaje público en espa�
 El MVP prescinde de colecciones en Firestore, tablas, historial y sincronización entre dispositivos. Secret Manager administra la clave de Gemini como configuración del servicio.
 
 Los circuitos que se guardan explícitamente se conservan en `sessionStorage` durante la sesión de la pestaña. La lista contiene itinerarios completos, sin el progreso de las misiones. Si el almacenamiento está indisponible, la lista se conserva en memoria hasta recargar.
+
+Los nuevos circuitos generados usan el tema `exploracion-local`. Cada parada incluye categoría, minutos de visita con misión y minutos de traslado desde la parada anterior. La primera tiene traslado cero. La función calcula el total sumando ambos tiempos y rechaza recorridos que exceden el tiempo disponible. Los datos históricos sin ese desglose siguen siendo válidos para consulta.

@@ -12,7 +12,7 @@
     }
     <header class="circuit-heading">
       <div class="page-intro">
-        <span class="eyebrow"><svg lucideMapPin aria-hidden="true"></svg> {{ item.city }} · Histórico-cultural</span>
+        <span class="eyebrow"><svg lucideMapPin aria-hidden="true"></svg> {{ item.city }} · {{ item.theme === 'exploracion-local' ? 'Exploración local' : 'Histórico-cultural' }}</span>
         <h1 id="circuit-title">{{ item.title }}</h1>
         <p>Consulta las paradas del recorrido y la misión de cada lugar.</p>
       </div>
@@ -100,6 +100,11 @@
                 <div class="stop-row-content">
                   <h3 class="stop-row-name" [id]="'stop-name-' + stop.id">{{ stop.name }}</h3>
                   <p>{{ stop.location }}</p>
+                  @if (stop.category) {
+                    <p>{{ stop.category }} · {{ stop.visitMinutes }} min en la parada
+                      @if (stop.travelMinutesFromPrevious) { · {{ stop.travelMinutesFromPrevious }} min desde la parada anterior }
+                    </p>
+                  }
                   @if (session(); as active) {
                     <span class="stop-status"
                       [class.stop-status--done]="active.completedMissionIds.includes(stop.mission.id)">
