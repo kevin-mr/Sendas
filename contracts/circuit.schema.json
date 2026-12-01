@@ -9,13 +9,13 @@
   ],
   "properties": {
     "id": { "$ref": "#/definitions/id" },
-    "source": { "enum": ["prepared", "gemini", "fixture"] },
+    "source": { "enum": ["prepared", "gemini", "fixture", "fallback"] },
     "title": { "$ref": "#/definitions/label" },
     "city": { "const": "Tarija" },
     "theme": { "enum": ["historico-cultural", "exploracion-local"] },
     "stops": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 1,
       "items": { "$ref": "#/definitions/stop" }
     },
     "estimatedMinutes": { "type": ["number", "null"], "exclusiveMinimum": 0 },
@@ -35,7 +35,7 @@
     },
     {
       "if": { "properties": { "source": { "const": "gemini" } } },
-      "then": { "properties": { "estimatedMinutes": { "type": "number" } } }
+      "then": { "properties": { "estimatedMinutes": { "type": "number" }, "stops": { "type": "array", "minItems": 2 } } }
     }
   ],
   "definitions": {

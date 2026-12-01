@@ -21,7 +21,7 @@ export class CircuitGeneratorService {
     );
     const { data } = await call(input);
     signal.throwIfAborted();
-    if (data?.circuit?.source !== 'gemini') throw new Error('Respuesta inválida');
+    if (data?.circuit?.source !== 'gemini' && data?.circuit?.source !== 'fallback') throw new Error('Respuesta inválida');
     return data.circuit;
   }
 

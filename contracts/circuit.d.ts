@@ -9,7 +9,7 @@ export interface GenerateCircuitRequest {
 
 export interface Circuit {
   id: string;
-  source: 'prepared' | 'gemini' | 'fixture';
+  source: 'prepared' | 'gemini' | 'fixture' | 'fallback';
   title: string;
   city: 'Tarija';
   theme: 'historico-cultural' | 'exploracion-local';
@@ -59,7 +59,7 @@ export interface CircuitSession {
 
 export interface GenerateCircuitResponse {
   circuit: Circuit & {
-    source: 'gemini';
+    source: 'gemini' | 'fallback';
     estimatedMinutes: number;
   };
 }

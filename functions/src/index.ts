@@ -2,6 +2,7 @@ import { defineSecret, defineString } from 'firebase-functions/params';
 import { info } from 'firebase-functions/logger';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { generateWithGemini, parseRequest } from './gemini';
+import { closestCircuit } from './fallback';
 
 const geminiKey = defineSecret('GEMINI_API_KEY');
 const geminiModel = defineString('GEMINI_MODEL', { default: 'gemini-3.5-flash-lite' });
@@ -18,13 +19,11 @@ export const generateCircuit = onCall({
     info('Generación finalizada', { durationMs: Date.now() - start, outcome: 'ok', recoveredCount });
     return result;
   } catch (error) {
-    const status = typeof error === 'object' && error !== null && 'status' in error ? error.status : null;
-    const timeout = error instanceof Error && ['AbortError', 'TimeoutError'].includes(error.name);
-    const publicError = error instanceof HttpsError ? error :
-      timeout ? new HttpsError('deadline-exceeded', 'La generación tardó demasiado.') :
-      status === 429 ? new HttpsError('resource-exhausted', 'La generación está ocupada.') :
-      new HttpsError('unavailable', 'No pudimos generar el circuito.');
-    info('Generación finalizada', { durationMs: Date.now() - start, outcome: publicError.code });
-    throw publicError;
+    info('Generación finalizada', {
+      durationMs: Date.now() - start,
+      outcome: 'fallback',
+      reason: error instanceof HttpsError ? error.code : 'unavailable',
+    });
+    return closestCircuit(input);
   }
 });

@@ -38,6 +38,9 @@
     @if (item.source === 'fixture') {
       <p class="notice notice--info">Itinerario simulado</p>
     }
+    @if (item.source === 'fallback') {
+      <p class="notice notice--info">Alternativa del catálogo local ajustada a tus condiciones.</p>
+    }
     @if (item.source === 'gemini' && item.estimatedTotalBob === null) {
       <p class="notice notice--warning">No podemos confirmar el costo total.</p>
     }

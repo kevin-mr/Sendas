@@ -7,7 +7,7 @@
     "node": "22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node -e \"for (const file of ['circuit.schema.json','generation-limits.json']) require('node:fs').copyFileSync('../contracts/'+file,'lib/'+file)\"",
+    "build": "tsc -p tsconfig.json && node -e \"for (const file of ['circuit.schema.json','generation-limits.json']) require('node:fs').copyFileSync('../contracts/'+file,'lib/'+file)\" && node -e \"require('node:fs').copyFileSync('../public/data/tarija-historico-cultural.json','lib/prepared.json')\"",
     "test": "node --test test/*.test.cjs"
   },
   "dependencies": {
